@@ -1,0 +1,29 @@
+.readingComparison h4 { margin: 30px 0px 18px; background: none !important; color: #921d22 !important; text-shadow: none !important; padding: 3px 0px 3px 18px; font-size: 22px; font-weight: bold; position: relative; }
+.readingComparison h4::before { content: ""; display: inline-block; width: 10px; height: 100%; background-color: #f29b7f !important; border-radius: 5px; position: absolute; top: 0; left: 0; bottom: 0; }
+.readingComparison small { display: block; margin-top: 20px; }
+
+.comparisonChart { background-color: rgba(255, 232, 207, 0.25) !important; margin-bottom: 60px; }
+.comparisonChart-title { margin: 20px 0px 0px 40px; color: #595757 !important; font-weight: bold; }
+.comparisonChart-plot { height: 340px; padding: 15px 0px 0px 80px; text-align: center; }
+.comparisonChart-plot canvas { display: inline-block; max-width: 100%; }
+.comparisonChart-dates { height: 55px; display: flex; align-items: center; background-color: #562520 !important; color: white !important; text-align: center; font-size: 16px; margin: -1px; padding-left: 130px; padding-right: 130px; }
+.comparisonChart-dates span { width: 50%; }
+.comparisonChart-dates span + span { border-left: 1px solid #f29b7f !important; }
+
+.comparisonTable { width: 100%; table-layout: fixed; color: #562520 !important; }
+.comparisonTable th, .comparisonTable td { border: 1px solid #e6d6c8 !important; text-align: center; }
+.comparisonTable thead { background-color: #fbe3dc !important; color: #921d22 !important; }
+.comparisonTable thead th { height: 58px; font-weight: bold; }
+.comparisonTable thead th:first-child { padding-left: 25px; }
+.comparisonTable tbody tr { height: 110px; }
+.comparisonTable tbody tr:nth-child(even) { background-color: rgba(255, 232, 207, 0.25) !important; }
+.comparisonTable tbody th, .comparisonTable tbody td { height: 110px; font-weight: bold; }
+.comparisonTable tbody th { padding-left: 25px; }
+.comparisonTable tbody td { padding-top: 0px; vertical-align: bottom; }
+.comparisonTable i { display: inline-block; width: 12px; height: 12px; margin-right: 12px; border-radius: 3px; }
+.comparisonTable i.previous { background-color: #ff8503 !important; }
+.comparisonTable i.current { background-color: #bf2320 !important; }
+
+.comparisonMiniBar { width: 25px; max-height: 125px; margin: 0 auto; background-repeat: repeat-y; background-position: center bottom; border-radius: 2px 2px 0 0; border-bottom: none; }
+.comparisonMiniBar.previous { background-image: url(../images/paper/myItemBar.png); border: 1px solid #ff8503 !important; border-bottom: none; }
+.comparisonMiniBar.current { background-image: url(../images/paper/allItemBar.png); border: 1px solid #bf2320 !important; border-bottom: none; }

@@ -1,0 +1,139 @@
+@import "var";
+// 本次測驗與前次測驗對照
+.readingComparison {
+  h4 {
+    margin: 30px 0px 18px;
+    background: none !important;
+    color: $primary-dark !important;
+    text-shadow: none !important;
+    padding: 3px 0px 3px 18px;
+		font-size: 22px;
+		font-weight: bold;
+		position: relative;
+		&::before{
+			content: "";
+			display: inline-block;
+			width: 10px;
+			height: 100%;
+			background-color: $primary-bg !important;
+			border-radius: 5px;
+			position: absolute;
+			top: 0;
+			left: 0;
+			bottom: 0;
+		}
+  }
+  small {
+    display: block;
+    margin-top: 20px;
+  }
+}
+.comparisonChart {
+  background-color: rgba(lighten($tertiary, 40%), .25) !important;
+  margin-bottom: 60px;
+  &-title {
+    margin: 20px 0px 0px 40px;
+    color: $body-secondary-color !important;
+    font-weight: bold;
+  }
+  &-plot {
+    height: 340px;
+    padding: 15px 0px 0px 80px;
+    text-align: center;
+  }
+  &-plot canvas {
+    display: inline-block;
+    max-width: 100%;
+  }
+  &-dates {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    background-color: $secondary !important;
+    color: lighten($bg-color, 100%) !important;
+    text-align: center;
+    font-size: 16px;
+		margin: -1px;
+		padding-left: 130px;
+		padding-right: 90px + 40px;
+    span { 
+      width: 50%;
+	
+    }
+    span + span {
+      border-left: 1px solid $primary-bg !important;
+	
+    }
+  }
+}
+.comparisonTable {
+  width: 100%;
+  table-layout: fixed;
+  color: $secondary !important;
+  th, td {
+    border: 1px solid $secondary-bg !important;
+		text-align: center;
+  }
+  thead {
+    background-color: lighten($primary-bg, 20%) !important;
+    color: $primary-dark !important;
+    th {
+      height: 58px;
+      font-weight: bold;
+      &:first-child {
+        padding-left: 25px;
+      }
+    }
+  }
+  tbody {
+    tr {
+      height: 110px; // 含 SR 分數文字、8px 間距及目前最高 55px 的色條
+    }
+    tr:nth-child(even) {
+      background-color: rgba(lighten($tertiary, 40%), .25) !important;
+    }
+    th, td {
+      height: 110px;
+      font-weight: bold;
+    }
+    th {
+      padding-left: 25px;
+    }
+    td {
+      padding-top: 0px;
+      vertical-align: bottom;
+    }
+  }
+  i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 12px;
+    border-radius: 3px;
+    &.previous {
+      background-color: $tertiary !important;
+    }
+    &.current {
+      background-color: $primary !important;
+    }
+  }
+}
+.comparisonMiniBar {
+  width: 25px;
+  max-height: 125px;
+  margin: 0 auto;
+  background-repeat: repeat-y;
+  background-position: center bottom;
+  border-radius: 2px 2px 0 0;
+  border-bottom: none;
+  &.previous {
+    background-image: url(../images/paper/myItemBar.png);
+    border: 1px solid $myScore-color !important;
+    border-bottom: none;
+  }
+  &.current {
+    background-image: url(../images/paper/allItemBar.png);
+    border: 1px solid $allScore-color !important;
+    border-bottom: none;
+  }
+}
