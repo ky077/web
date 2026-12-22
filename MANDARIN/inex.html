@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>華語好學網｜首頁改版提案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#153c39;font-family:Arial,"Microsoft JhengHei",sans-serif;--w:min(76vw,91vh,1180px)}
+header,footer{width:min(90%,1260px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{padding:3vh 0 2vh}small{font:bold 12px Arial;letter-spacing:.19em;color:#287469}h1{font-size:clamp(22px,3vw,38px);margin:6px 0}
+button{cursor:pointer;color:inherit;border:1px solid #abc0b9;background:transparent;border-radius:50%;width:46px;height:46px;font-size:23px;margin-left:6px}
+button:hover{background:#153c39;color:white}
+main{display:flex;gap:3vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1vh calc((100% - var(--w))/2) 2vh}
+main::-webkit-scrollbar{display:none}
+a{flex:none;width:var(--w);scroll-snap-align:center;color:inherit;text-decoration:none;opacity:.48;transition:opacity .25s}
+a.current,a:hover,a:focus{opacity:1}
+img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px #173c391c;background:white}
+span{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px}b{font-size:19px;letter-spacing:.09em}
+footer{border-top:1px solid #ccd6cf;padding:12px 0;font-size:14px}
+nav button{border:none;width:26px;height:36px;padding:0;margin:0}
+nav button:after{content:'';display:block;margin:auto;background:#adc0b9;width:9px;height:9px;border-radius:10px}
+nav button[aria-current=true]:after{background:#17695e;width:23px}
+nav button:hover{background:#dee6df}
+@media(max-width:700px){body{--w:89vw}header{padding:6vh 0 4vh}button{width:36px;height:36px}small{font-size:10px}footer{flex-wrap:wrap}footer div{width:100%;margin-top:12px}}
+</style>
+<header><div><small>MANDARIN ／ 華語好學網</small><h1>首頁改版提案</h1></div><div><button aria-label="上一款">←</button><button aria-label="下一款">→</button></div></header>
+<main aria-label="首頁預覽">
+<a target="_blank" rel="noopener" href="style1/index.html"><img src="previews/style1.png" width="1440" height="1000" alt="首頁改版款式 1"><span><b>STYLE 01</b>開啟首頁 ↗</span></a>
+<a target="_blank" rel="noopener" href="style2/index.html"><img src="previews/style2.png" width="1440" height="1000" alt="首頁改版款式 2"><span><b>STYLE 02</b>開啟首頁 ↗</span></a>
+<a target="_blank" rel="noopener" href="style3/index.html"><img src="previews/style3.png" width="1440" height="1000" alt="首頁改版款式 3"><span><b>STYLE 03</b>開啟首頁 ↗</span></a>
+<a target="_blank" rel="noopener" href="style4/index.html"><img src="previews/style4.png" width="1440" height="1000" alt="首頁改版款式 4"><span><b>STYLE 04</b>開啟首頁 ↗</span></a>
+<a target="_blank" rel="noopener" href="style5/index.html"><img src="previews/style5.png" width="1440" height="1000" alt="首頁改版款式 5"><span><b>STYLE 05</b>開啟首頁 ↗</span></a>
+<a target="_blank" rel="noopener" href="style6/index.html"><img src="previews/style6.png" width="1440" height="1000" alt="首頁改版款式 6"><span><b>STYLE 06</b>開啟首頁 ↗</span></a>
+<a target="_blank" rel="noopener" href="style7/index.html"><img src="previews/style7.png" width="1440" height="1000" alt="首頁改版款式 7"><span><b>STYLE 07</b>開啟首頁 ↗</span></a>
+</main>
+<footer><output></output><nav aria-label="選擇款式"></nav><div>左右滑動或按方向鍵切換</div></footer>
+<script>
+const rail=document.querySelector('main'), cards=[...rail.children],nav=document.querySelector('nav')
+let active=0
+function go(i){
+ const card=cards[(i+7)%7]
+ rail.scrollTo({left:card.offsetLeft-(rail.clientWidth-card.clientWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+cards.forEach((card,i)=>{
+ const dot=document.createElement('button')
+ dot.setAttribute('aria-label','款式 '+(i+1))
+ dot.onclick=()=>go(i)
+ nav.append(dot)
+})
+function update(){
+ active=Math.round(rail.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))
+ cards.forEach((c,i)=>{
+ c.classList.toggle('current',active===i)
+ nav.children[i].setAttribute('aria-current',active===i)
+ })
+ document.querySelector('output').textContent='0'+(active+1)+' / 07'
+}
+rail.onscroll=update
+window.onresize=update
+document.querySelectorAll('header button').forEach((b,i)=>b.onclick=()=>go(active+(i?1:-1)))
+document.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+ e.preventDefault()
+ go(active+(e.key==='ArrowLeft'?-1:1))
+ }
+}
+update()
+</script></html>
