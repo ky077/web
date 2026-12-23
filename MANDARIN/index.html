@@ -1,116 +1,130 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>華語好學網｜首頁改版提案</title>
+<title>華語好學網｜首頁風格提案</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#153c39;font-family:Arial,"Microsoft JhengHei",sans-serif;--w:min(76vw,91vh,1180px)}
 header,footer{width:min(90%,1260px);margin:auto;display:flex;align-items:center;justify-content:space-between}
 header{padding:3vh 0 2vh}small{font:bold 12px Arial;letter-spacing:.19em;color:#287469}h1{font-size:clamp(22px,3vw,38px);margin:6px 0}
 button{cursor:pointer;color:inherit;border:1px solid #abc0b9;background:transparent;border-radius:50%;width:46px;height:46px;font-size:23px;margin-left:6px}
 button:hover{background:#153c39;color:white}
-main{display:flex;gap:3vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1vh calc((100% - var(--w))/2) 2vh}
-main::-webkit-scrollbar{display:none}
-article{flex:none;width:var(--w);scroll-snap-align:center;color:inherit;text-decoration:none;opacity:.48;transition:opacity .25s}
-article.current,article:hover{opacity:1}
 img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px #173c391c;background:white}
 span{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px}b{font-size:19px;letter-spacing:.09em}
-footer{border-top:1px solid #ccd6cf;padding:12px 0;font-size:14px}
-nav button{border:none;width:26px;height:36px;padding:0;margin:0}
-nav button:after{content:'';display:block;margin:auto;background:#adc0b9;width:9px;height:9px;border-radius:10px}
-nav button[aria-current=true]:after{background:#17695e;width:23px}
-nav button:hover{background:#dee6df}
 @media(max-width:700px){body{--w:89vw}header{padding:6vh 0 4vh}button{width:36px;height:36px}small{font-size:10px}footer{flex-wrap:wrap}footer div{width:100%;margin-top:12px}}
 .preview{position:relative;border-radius:12px;transition:box-shadow .2s}
 .preview a{text-decoration:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-40%);background:#fff;color:#153c39;font-weight:bold;white-space:nowrap;padding:14px 26px;border-radius:40px;box-shadow:0 5px 24px #001d2940;opacity:0;transition:.2s}
 .preview img{transition:filter .2s}
-article.current:hover .preview,article.current:focus-within .preview{box-shadow:0 0 0 4px #188478,0 8px 22px #153c3940}
-article.current:hover img,article.current:focus-within img{filter:brightness(.62)}
-article.current:hover .preview a,article.current:focus-within .preview a{opacity:1;transform:translate(-50%,-50%)}
-footer strong{color:#17695e;display:block;margin-bottom:4px}
-footer div{text-align:right}
+article.current .preview:hover,article.current .preview:focus-within{box-shadow:0 0 0 4px #188478,0 8px 22px #153c3940}
+article.current .preview:hover img,article.current .preview:focus-within img{filter:brightness(.62)}
+article.current .preview:hover a,article.current .preview:focus-within a{opacity:1;transform:translate(-50%,-50%)}
 @media(max-width:700px){footer div{text-align:center}}
-main{user-select:none;cursor:grab}main.dragging{scroll-snap-type:none}main.dragging,main.dragging *{cursor:grabbing}article:not(.current){cursor:pointer}
 article:not(.current) a{display:none}
 @media (hover:none),(pointer:coarse){article.current .preview a{opacity:1;transform:translate(-50%,-50%)}}
+
+.variant span{display:block;margin:0;padding:6px 0;font-size:13px;text-align:center}
+.choices button:after{top:0;bottom:auto;border-radius:6px 0 5px 0}
+@media(max-width:1150px){
+ .choices:has(.variant:nth-child(6)){display:grid;grid-template-columns:repeat(3,1fr)}
+ .choices:has(.variant:nth-child(6)) .variant{width:100%}
+ .variant span{font-size:12px}
+}
+@media(max-width:500px){.variant{flex:1}}
+</style><style>
+body{--w:min(76vw,80vh,1180px)}
+header{border-bottom:1px solid #cedad4;gap:12px;flex-wrap:wrap}
+.tools{width:min(90%,1260px);margin:auto;display:flex;justify-content:space-between;align-items:center;min-height:64px;font-size:14px;color:#42635d}
+.tools button{width:38px;height:38px}
+.grid main{display:grid;width:min(90%,1260px);margin:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 3%;padding:5px 0 48px;overflow:visible;cursor:auto}
+.grid article{width:100%;opacity:1}
+.caption{margin-top:15px;display:flex;align-items:center;gap:14px;font-size:18px;font-weight:bold}
+.caption b{font-size:13px;color:#217567;border-right:1px solid #adc0b9;padding-right:14px}
+.preview img{aspect-ratio:1.44;object-fit:cover;object-position:top}.choices{white-space:nowrap;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+.variant{min-width:0;width:min(18%,96px)}
+.choices button{display:block;width:100%;height:auto;padding:0;margin:0;border-radius:7px;position:relative;border:none}
+.choices img{width:100%;aspect-ratio:2;object-fit:cover;object-position:left 48%;border-radius:7px;box-shadow:none;filter:none!important}
+.choices button:after{content:attr(data-letter);position:absolute;bottom:0;left:0;font:bold 12px Arial;color:white;background:#153c39;border-radius:0 5px 0 6px;padding:3px 6px}
+.choices button[aria-pressed=true],.choices button:hover{outline:3px solid #188478;outline-offset:2px}
+.grid .preview{cursor:zoom-in}
+@media(max-width:760px){body{--w:88vw}.grid main{grid-template-columns:1fr}.tools{font-size:12px}.tools button{width:31px;height:31px}.choices{gap:7px;font-size:12px}.caption{gap:8px;font-size:16px}.modes button{width:83px}.grid .hint{display:none}}
+.hint[hidden]{display:none}
 </style>
-<header><div><small>MANDARIN ／ 華語好學網</small><h1>首頁改版提案</h1></div><div><button aria-label="上一款">←</button><button aria-label="下一款">→</button></div></header>
-<main aria-label="首頁預覽">
-<article><div class="preview"><img src="previews/style1.png" width="1440" height="1000" alt="首頁改版款式 1"><a target="_blank" rel="noopener" href="style1/index.html">另開網站 ↗</a></div><span><b>STYLE 01</b></span></article>
-<article><div class="preview"><img src="previews/style2.png" width="1440" height="1000" alt="首頁改版款式 2"><a target="_blank" rel="noopener" href="style2/index.html">另開網站 ↗</a></div><span><b>STYLE 02</b></span></article>
-<article><div class="preview"><img src="previews/style3.png" width="1440" height="1000" alt="首頁改版款式 3"><a target="_blank" rel="noopener" href="style3/index.html">另開網站 ↗</a></div><span><b>STYLE 03</b></span></article>
-<article><div class="preview"><img src="previews/style4.png" width="1440" height="1000" alt="首頁改版款式 4"><a target="_blank" rel="noopener" href="style4/index.html">另開網站 ↗</a></div><span><b>STYLE 04</b></span></article>
-<article><div class="preview"><img src="previews/style5.png" width="1440" height="1000" alt="首頁改版款式 5"><a target="_blank" rel="noopener" href="style5/index.html">另開網站 ↗</a></div><span><b>STYLE 05</b></span></article>
-<article><div class="preview"><img src="previews/style6.png" width="1440" height="1000" alt="首頁改版款式 6"><a target="_blank" rel="noopener" href="style6/index.html">另開網站 ↗</a></div><span><b>STYLE 06</b></span></article>
-<article><div class="preview"><img src="previews/style7.png" width="1440" height="1000" alt="首頁改版款式 7"><a target="_blank" rel="noopener" href="style7/index.html">另開網站 ↗</a></div><span><b>STYLE 07</b></span></article>
+<style>
+.grid .hint{display:block}
+.tools{flex-wrap:wrap;gap:8px;padding:14px 0}
+.preview img:focus-visible{outline:3px solid #188478}
+dialog{border:0;padding:0;background:#fff;border-radius:14px;width:min(94vw,119vh,1440px);max-height:94dvh;color:inherit}
+dialog::backdrop{background:#092421cf}
+dialog section{padding:8px 16px;display:flex;align-items:center;gap:16px}
+dialog a{margin-left:auto;color:#17695e;font-weight:bold}
+dialog button{width:36px;height:36px}
+dialog img{border-radius:0;box-shadow:none}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:700px){.hint{font-size:12px}dialog section{font-size:13px;gap:6px}}
+</style>
+<body class="grid">
+<header><div><small>MANDARIN ／ 華語好學網</small><h1>首頁風格提案</h1></div>
+</header>
+<div class="tools">5 種設計風格・13 種視覺方案<div class="hint">點選圖片放大預覽，按「另開網站」查看首頁頁面</div></div>
+<main>
+<article class="current">
+<div class="preview"><img src="style5-1/public1280.png" alt="款式 1"><a target="_blank" rel="noopener" href="style5-1/index.html">另開網站 ↗</a></div>
+<div class="caption"><b>STYLE 01</b>極簡插畫</div>
+<div class="choices">
+<div class="variant"><button data-letter="A" data-url="style5-1/index.html" aria-label="A 語言地球" aria-pressed="true"><img src="style5-1/public1280.png" alt=""></button><span>語言地球</span></div>
+<div class="variant"><button data-letter="B" data-url="style5-2/index.html" aria-label="B 世界對話" aria-pressed="false"><img src="style5-2/public1280.png" alt=""></button><span>世界對話</span></div>
+<div class="variant"><button data-letter="C" data-url="style5-3/index.html" aria-label="C 文字星球" aria-pressed="false"><img src="style5-3/public1280.png" alt=""></button><span>文字星球</span></div>
+<div class="variant"><button data-letter="D" data-url="style5-4/index.html" aria-label="D 世界看見臺灣" aria-pressed="false"><img src="style5-4/public1280.png" alt=""></button><span>世界看見臺灣</span></div>
+<div class="variant"><button data-letter="E" data-url="style5-5/index.html" aria-label="E 遇見臺灣" aria-pressed="false"><img src="style5-5/public1280.png" alt=""></button><span>遇見臺灣</span></div>
+<div class="variant"><button data-letter="F" data-url="style5-6/index.html" aria-label="F 島嶼之聲" aria-pressed="false"><img src="style5-6/public1280.png" alt=""></button><span>島嶼之聲</span></div></div></article>
+<article class="current">
+<div class="preview"><img src="previews/style1.png" alt="款式 2"><a target="_blank" rel="noopener" href="style1-1/index.html">另開網站 ↗</a></div>
+<div class="caption"><b>STYLE 02</b>水彩插畫</div>
+<div class="choices">
+<div class="variant"><button data-letter="A" data-url="style1-1/index.html" aria-label="A 同學交流" aria-pressed="true"><img src="previews/style1.png" alt=""></button><span>同學交流</span></div>
+<div class="variant"><button data-letter="B" data-url="style1-2/index.html" aria-label="B 山海共讀" aria-pressed="false"><img src="previews/style2.png" alt=""></button><span>山海共讀</span></div>
+<div class="variant"><button data-letter="C" data-url="style1-3/index.html" aria-label="C 校園會話" aria-pressed="false"><img src="previews/style3.png" alt=""></button><span>校園會話</span></div>
+<div class="variant"><button data-letter="D" data-url="style1-4/index.html" aria-label="D 臺灣市集" aria-pressed="false"><img src="previews/style4.png" alt=""></button><span>臺灣市集</span></div></div></article>
+<article class="current">
+<div class="preview"><img src="previews/style5.png" alt="款式 3"><a target="_blank" rel="noopener" href="style2-1/index.html">另開網站 ↗</a></div>
+<div class="caption"><b>STYLE 03</b>都會光影</div>
+</article>
+<article class="current">
+<div class="preview"><img src="previews/style6.png" alt="款式 4"><a target="_blank" rel="noopener" href="style3-1/index.html">另開網站 ↗</a></div>
+<div class="caption"><b>STYLE 04</b>清新綠意</div>
+</article>
+<article class="current">
+<div class="preview"><img src="previews/style7.png" alt="款式 5"><a target="_blank" rel="noopener" href="style4-1/index.html">另開網站 ↗</a></div>
+<div class="caption"><b>STYLE 05</b>島嶼風情</div>
+</article>
 </main>
-<footer><output></output><nav aria-label="選擇款式"></nav><div><strong>點選兩側圖片切換，按「另開網站」開啟新分頁 ↗</strong>左右拖曳、滑動或按方向鍵切換</div></footer>
+<dialog aria-label="首頁放大預覽">
+<section><strong></strong><a target="_blank" rel="noopener">另開網站 ↗</a><button aria-label="關閉預覽" autofocus>×</button></section>
+<img alt="首頁截圖">
+</dialog>
 <script>
-const rail=document.querySelector('main'), cards=[...rail.children],nav=document.querySelector('nav')
-let active=0
-function go(i){
- const card=cards[(i+7)%7]
- rail.scrollTo({left:card.offsetLeft-(rail.clientWidth-card.clientWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-}
-cards.forEach((card,i)=>{
- const link=card.querySelector('a')
- link.dataset.url=link.getAttribute('href')
- card.onclick=()=>{if(i!==active)go(i)}
- const dot=document.createElement('button')
- dot.setAttribute('aria-label','款式 '+(i+1))
- dot.onclick=()=>go(i)
- nav.append(dot)
-})
-function update(){
- active=Math.round(rail.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft))
- cards.forEach((c,i)=>{
- c.classList.toggle('current',active===i)
- const link=c.querySelector('a')
- if(active===i)link.setAttribute('href',link.dataset.url)
- else link.removeAttribute('href')
- nav.children[i].setAttribute('aria-current',active===i)
+const modal=document.querySelector('dialog')
+document.querySelectorAll('.choices').forEach(group=>{
+ const box=group.closest('article').querySelector('.preview')
+ const buttons=group.querySelectorAll('button')
+ buttons.forEach(btn=>btn.onclick=()=>{
+  box.querySelector('img').src=btn.querySelector('img').src
+  box.querySelector('a').href=btn.dataset.url
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn))
  })
- document.querySelector('output').textContent='0'+(active+1)+' / 07'
-}
-let drag=null, blockClick=false
-rail.addEventListener('dragstart',e=>e.preventDefault())
-rail.addEventListener('pointerdown',e=>{
- blockClick=false
- if(e.pointerType!=='mouse'||e.button!==0||drag)return
- drag={id:e.pointerId,x:e.clientX,left:rail.scrollLeft,index:active}
 })
-rail.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId)return
- const dx=e.clientX-drag.x
- if(!blockClick){
-  if(Math.abs(dx)<6)return
-  rail.setPointerCapture(e.pointerId)
-  rail.classList.add('dragging')
-  blockClick=true
+document.querySelectorAll('.preview').forEach((box,i)=>{
+ const img=box.querySelector('img')
+ img.tabIndex=0
+ img.setAttribute('role','button')
+ img.setAttribute('aria-label','放大預覽款式 '+(i+1))
+ img.onclick=()=>{
+  modal.querySelector('img').src=img.src
+  modal.querySelector('a').href=box.querySelector('a').href
+  const selected=box.parentElement.querySelector('[aria-pressed=true]')
+  modal.querySelector('strong').textContent=box.nextElementSibling.textContent+(selected?' · '+selected.getAttribute('aria-label'):'')
+  modal.showModal()
  }
- rail.scrollLeft=drag.left-dx
+ img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}
 })
-function endDrag(e){
- if(!drag||e.pointerId!==drag.id)return
- const start=drag
- drag=null
- if(!blockClick)return
- const dx=start.x-e.clientX
- const step=e.type==='pointerup'&&Math.abs(dx)>35?Math.sign(dx):0
- rail.classList.remove('dragging')
- go(start.index+step)
-}
-for(const event of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(event,endDrag)
-window.addEventListener('pointerup',endDrag)
-rail.addEventListener('click',e=>{
- if(blockClick&&e.detail){e.preventDefault();e.stopPropagation()}
-},true)
-rail.onscroll=update
-window.onresize=update
-document.querySelectorAll('header button').forEach((b,i)=>b.onclick=()=>go(active+(i?1:-1)))
-document.onkeydown=e=>{
- if(['ArrowLeft','ArrowRight'].includes(e.key)){
- e.preventDefault()
- go(active+(e.key==='ArrowLeft'?-1:1))
- }
-}
-update()
-</script></html>
+modal.querySelector('button').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+</script></body></html>

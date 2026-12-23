@@ -1,0 +1,26 @@
+<svg class="sceneArt" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360"><defs><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#b5382b"/><stop offset="1" stop-color="#dc8870"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#c9e1dd"/><stop offset="1" stop-color="#edf5f2"/></linearGradient></defs>
+<g fill="none" stroke="#3e6a5c" opacity=".16"><circle cx="651" cy="165" r="96"/><circle cx="651" cy="165" r="115"/><circle cx="651" cy="165" r="134"/><circle cx="651" cy="165" r="153"/></g>
+<circle cx="651" cy="165" r="76" fill="url(#sunset)"/>
+<path fill="#d4e4df" d="M0 119L97 155L178 136L232 166L305 146L377 184L464 124L492 135L554 107L617 167L677 196L755 139L811 166L969 61L1140 132L1298 92L1440 130V265H0Z"/>
+<path fill="#9dbfb5" d="M0 165L118 184L200 152L333 210L385 198L462 155L501 176L520 162L646 227L721 197L784 158L851 179L979 105L1200 197L1440 65V260H0Z"/>
+<path fill="#568678" d="M0 130L58 154L124 207L206 190L315 231L412 202L471 215L526 204L620 247L779 216L900 136L1000 202L1120 179L1200 220L1440 136V269H0Z"/>
+<path fill="#28594f" d="M0 187Q58 181 142 219L245 241L341 225L455 252H745L902 205L1161 249L1325 211L1440 159V267H0Z"/>
+<path fill="url(#sea)" d="M0 251H1440V360H0Z"/>
+<g class="isleSea" fill="none" stroke="#fff" stroke-width="2"><path d="M0 255q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 267q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 279q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 291q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 303q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 315q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 327q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 339q180 -8 360 0t360 0t360 0t360 0"/><path d="M0 351q180 -8 360 0t360 0t360 0t360 0"/></g>
+<g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M608 256h85"/><path d="M619.4147098480789 264h80"/><path d="M623.0929742682569 272h75"/><path d="M618.4112000805986 280h70"/><path d="M612.4319750469207 288h65"/><path d="M613.4107572533686 296h60"/><path d="M623.2058450180108 304h55"/><path d="M635.5698659871879 312h50"/><path d="M641.8935824662339 320h45"/><path d="M639.1211848524175 328h40"/></g>
+<g class="isleBirds" fill="none" stroke="#23425f" stroke-linecap="round" stroke-width="2.4"><path d="M759 93q9-2 15 6 5-12 18-13"/><path d="M801 68q8-2 12 5 4-9 15-10"/><path d="M730 72q5-2 9 3 4-7 10-7"/></g>
+<path class="isleBoat" fill="#23425f" d="M524 283h75l-12 9h-51ZM559 277v-61q-29 32-28 61ZM564 277v-42l18 42Z"/>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.isleBirds{animation:glide6 13s ease-in-out infinite alternate}
+.isleBirds path{transform-box:fill-box;transform-origin:50% 92%;animation:wing6 1.8s ease-in-out infinite alternate}
+.isleBirds path:nth-child(2){animation-delay:-.7s}
+.isleBirds path:nth-child(3){animation-delay:-1.2s}
+.isleBoat{transform-origin:561px 286px;animation:sail6 5.6s ease-in-out infinite}
+.isleSea{animation:ripple6 5s ease-in-out infinite alternate}
+}
+@keyframes glide6{0%{transform:translate(-52px,7px)}50%{transform:translate(0,-13px)}100%{transform:translate(55px,2px)}}
+@keyframes wing6{to{transform:scaleY(.42)}}
+@keyframes sail6{0%,100%{transform:translateY(1px) rotate(-2deg)}30%{transform:translateY(-3px) rotate(.8deg)}60%{transform:translateY(1px) rotate(2deg)}82%{transform:translateY(-1px)}}
+@keyframes ripple6{to{transform:translateY(3px);opacity:.63}}
+</style></svg>
