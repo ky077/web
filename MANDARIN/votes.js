@@ -10,7 +10,7 @@ const config = {
 }
 const bar=document.createElement('aside')
 bar.id='voting'
-bar.innerHTML='<small>每個 Google 帳號最多選 3 款，按紅心可取消</small><output aria-live="polite"></output><button type="button" hidden></button>'
+bar.innerHTML='<small>每個 Google 帳號最多選 3 ~ 5 款，按紅心可取消</small><output aria-live="polite"></output><button type="button" hidden></button>'
 const header=document.querySelector('header')
 const carousel=document.querySelector('#prev')
 header.append(bar)
@@ -39,7 +39,7 @@ for(const choice of document.querySelectorAll('.variant [data-letter]')){
 }
 function render(){
  const n=Object.keys(picks).length
- status.textContent=error||(!config?'投票尚未開放':busy?'處理中…':!ready?'載入中…':user?'已選 '+n+' / 3':'登入後可按讚')
+ status.textContent=error||(!config?'投票尚未開放':busy?'處理中…':!ready?'載入中…':user?'已選 '+n+' / 5':'登入後可按讚')
  login.textContent=user?'登出':'Google 登入'
  login.disabled=busy
  for(const {btn,id} of controls){
@@ -48,7 +48,7 @@ function render(){
   btn.firstChild.textContent=count
   btn.setAttribute('aria-label',key+'，'+count+' 讚，'+(active?'取消按讚':'按讚'))
   btn.setAttribute('aria-pressed',String(active))
-  btn.disabled=!ready||busy||(!active&&n>=3)
+  btn.disabled=!ready||busy||(!active&&n>=5)
  }
 }
 render()
@@ -70,6 +70,10 @@ F.onSnapshot(F.collection(db,'mandarinCounts'),snap=>{
  counts={}
  for(const key of '1-A 1-B 1-C 1-D 1-E 1-F 2-A 2-B 2-C 2-D 3-A 4-A 5-A 5-B 6-A'.split(' ')) counts[key]=0
  for(const d of snap.docs)counts[d.id]=d.data().count
+ for(const option of document.querySelectorAll('select[data-vote-counts] option')){
+  const label='款式 '+option.value+' · '+(counts[option.value]??0)+' 讚'
+  if(option.text!==label) option.text=label
+ }
  loaded=true;update()
 },fail)
 A.onAuthStateChanged(auth,u=>{
@@ -87,7 +91,7 @@ async function perform(fn){
  busy=true;error='';render()
  try{await fn()}catch(e){
  console.warn(e.code)
- error=e.message==='limit'?'最多選三款，請先取消一款':e.code?.startsWith('auth/')?'登入未完成，請重試':'操作未完成，請確認連線後重試'
+ error=e.message==='limit'?'最多選五款，請先取消一款':e.code?.startsWith('auth/')?'登入未完成，請重試':'操作未完成，請確認連線後重試'
  }finally{busy=false;render()}
 }
 function vote(key){
@@ -100,7 +104,7 @@ function vote(key){
    if(!!next[key]!==removing)return
    if(removing)delete next[key]
    else next[key]=true
-   if(Object.keys(next).length>3)throw Error('limit')
+   if(Object.keys(next).length>5)throw Error('limit')
    const count=(await tx.get(total)).data()?.count||0
    tx.set(ref,{picks:next,last:key})
    tx.set(total,{count:count+(removing?-1:1)})
