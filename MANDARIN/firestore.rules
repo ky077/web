@@ -29,5 +29,30 @@ service cloud.firestore {
    allow create,update: if google() && request.resource.data.keys().hasOnly(['count'])
     && paired(request.auth.uid,key);
   }
+  function pairedFive(uid,k) {
+   let vote = /databases/$(database)/documents/mandarinFiveVotes/$(uid);
+   let total = /databases/$(database)/documents/mandarinFiveCounts/$(k);
+   let old = exists(vote) ? get(vote).data.picks : {};
+   let next = getAfter(vote).data.picks;
+   let before = exists(total) ? get(total).data.count : 0;
+   let after = getAfter(total).data.count;
+   return k in ['1-C','1-E','2-C','5-A','5-B']
+    && next is map && next.size() <= 1
+    && next.diff(old).affectedKeys().hasOnly([k])
+    && after is int && after >= 0
+    && ((!(k in old) && next.get(k,false) == true && after == before + 1)
+     || (k in old && !(k in next) && after == before - 1));
+  }
+  match /mandarinFiveVotes/{uid} {
+   allow get: if google() && request.auth.uid == uid;
+   allow create,update: if google() && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['picks','last'])
+    && pairedFive(uid,request.resource.data.last);
+  }
+  match /mandarinFiveCounts/{key} {
+   allow read: if true;
+   allow create,update: if google() && request.resource.data.keys().hasOnly(['count'])
+    && pairedFive(request.auth.uid,key);
+  }
  }
 }
