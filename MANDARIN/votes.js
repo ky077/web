@@ -70,9 +70,8 @@ F.onSnapshot(F.collection(db,'mandarinCounts'),snap=>{
  counts={}
  for(const key of '1-A 1-B 1-C 1-D 1-E 1-F 2-A 2-B 2-C 2-D 3-A 4-A 5-A 5-B 6-A'.split(' ')) counts[key]=0
  for(const d of snap.docs)counts[d.id]=d.data().count
- for(const option of document.querySelectorAll('select[data-vote-counts] option')){
-  const label='款式 '+option.value+' · '+(counts[option.value]??0)+' 讚'
-  if(option.text!==label) option.text=label
+ for(const label of document.querySelectorAll('[data-vote-count]')){
+  label.textContent=counts[label.dataset.voteCount]??0
  }
  loaded=true;update()
 },fail)
