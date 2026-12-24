@@ -10,7 +10,7 @@ const config = {
 }
 const bar=document.createElement('aside')
 bar.id='voting'
-bar.innerHTML='<small>每個 Google 帳號最多選 3 ~ 5 款，按紅心可取消</small><output aria-live="polite"></output><button type="button" hidden></button>'
+bar.innerHTML='<small>每個 Google 帳號最多選 3 ~ 5 款，僅可取消自己的讚</small><output aria-live="polite"></output><button type="button" hidden></button>'
 const header=document.querySelector('header')
 const carousel=document.querySelector('#prev')
 header.append(bar)
@@ -59,10 +59,11 @@ function render(){
  login.textContent=user?'登出':'Google 登入'
  login.disabled=busy
  for(const {btn,id} of controls){
-  const key=id(), active=!!picks[key]
+  const key=id(), active=!!user && picks[key]===true
   const count=counts[key]??'—'
   btn.firstChild.textContent=count
-  btn.setAttribute('aria-label',key+'，'+count+' 讚，'+(active?'取消按讚':'按讚'))
+  btn.title=active?'取消我自己的讚':'按讚'
+  btn.setAttribute('aria-label',key+'，'+count+' 讚，'+btn.title)
   btn.setAttribute('aria-pressed',String(active))
   btn.disabled=!ready||busy||(!active&&n>=5)
  }
@@ -124,6 +125,7 @@ A.onAuthStateChanged(auth,u=>{
  stop?.();ballotError=''
  user=u;profile(u);if(u)activity();picks={};known=!u;login.hidden=false;update()
  if(u)stop=F.onSnapshot(ballot(u.uid),snap=>{
+  if(user?.uid!==u.uid || auth.currentUser?.uid!==u.uid)return
   picks=snap.data()?.picks||{};known=true;update()
  },e=>{if(user?.uid===u.uid){ballotError=failure(e);update()}})
 })
@@ -153,7 +155,8 @@ async function perform(fn){
  }finally{busy=false;render()}
 }
 function vote(key){
- const removing=!!picks[key]
+ if(!ready||busy||leaving||expire())return
+ const removing=!!user && picks[key]===true
  perform(async()=>{
   if(!navigator.onLine)throw {code:'offline'}
   const u=user||await signin()
@@ -164,11 +167,12 @@ function vote(key){
    try{
     await F.runTransaction(db,async tx=>{
    const next={...(await tx.get(ref)).data()?.picks}
-   if(!!next[key]!==removing)return
+   if(auth.currentUser?.uid!==u.uid || (next[key]===true)!==removing)return
    if(removing)delete next[key]
    else next[key]=true
    if(Object.keys(next).length>5)throw Error('limit')
    const count=(await tx.get(total)).data()?.count||0
+   if(auth.currentUser?.uid!==u.uid || leaving || (removing && count<1))return
    tx.set(ref,{picks:next,last:key})
    tx.set(total,{count:count+(removing?-1:1)})
     },{maxAttempts:5})
