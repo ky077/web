@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function google() {
+   return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+  }
+  function paired(uid,k) {
+   let vote = /databases/$(database)/documents/mandarinVotes/$(uid);
+   let total = /databases/$(database)/documents/mandarinCounts/$(k);
+   let old = exists(vote) ? get(vote).data.picks : {};
+   let next = getAfter(vote).data.picks;
+   let before = exists(total) ? get(total).data.count : 0;
+   let after = getAfter(total).data.count;
+   return k in ['1-A','1-B','1-C','1-D','1-E','1-F','2-A','2-B','2-C','2-D','3-A','4-A','5-A','5-B','6-A']
+    && next is map && next.size() <= 3
+    && next.diff(old).affectedKeys().hasOnly([k])
+    && after is int && after >= 0
+    && ((!(k in old) && next.get(k,false) == true && after == before + 1)
+     || (k in old && !(k in next) && after == before - 1));
+  }
+  match /mandarinVotes/{uid} {
+   allow get: if google() && request.auth.uid == uid;
+   allow create,update: if google() && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['picks','last'])
+    && paired(uid,request.resource.data.last);
+  }
+  match /mandarinCounts/{key} {
+   allow read: if true;
+   allow create,update: if google() && request.resource.data.keys().hasOnly(['count'])
+    && paired(request.auth.uid,key);
+  }
+ }
+}

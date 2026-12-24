@@ -1,0 +1,8 @@
+#voting,.voteRow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#voting{padding:6px 4px 12px;font:14px "Microsoft JhengHei",sans-serif}
+#voting small{letter-spacing:normal;font-size:13px}
+#voting button,.voteRow button{margin:0;padding:0 14px;border-radius:24px;width:auto;height:36px;font:bold 14px Arial,sans-serif;white-space:nowrap}
+button.heart[aria-pressed=true]{color:#bd263e;background:#fff1f1;border-color:#da99a5}
+button.heart:disabled{cursor:default;background:transparent;color:#627873}
+.voteRow{margin:10px 0}
+@media(max-width:600px){#voting small{width:100%;text-align:center}#voting{gap:5px;font-size:12px}#voting button{padding:0 9px}}
