@@ -11,7 +11,7 @@ img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20p
 span{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px}b{font-size:19px;letter-spacing:.09em}
 @media(max-width:700px){body{--w:89vw}header{padding:6vh 0 4vh}button{width:36px;height:36px}small{font-size:10px}footer{flex-wrap:wrap}footer div{width:100%;margin-top:12px}}
 .preview{position:relative;border-radius:12px;transition:box-shadow .2s}
-.preview a{text-decoration:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-40%);background:#fff;color:#153c39;font-weight:bold;white-space:nowrap;padding:14px 26px;border-radius:40px;box-shadow:0 5px 24px #001d2940;opacity:0;transition:.2s}
+.preview a{text-decoration:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-40%);background:#17695e;color:#fff;font-weight:bold;white-space:nowrap;padding:14px 26px;border-radius:999px;box-shadow:0 5px 24px #001d2940;opacity:0;transition:.2s}.preview a:hover,.preview a:focus-visible{background:#104f47}
 .preview img{transition:filter .2s}
 article.current .preview:hover,article.current .preview:focus-within{box-shadow:0 0 0 4px #188478,0 8px 22px #153c3940}
 article.current .preview:hover img,article.current .preview:focus-within img{filter:brightness(.62)}
@@ -66,7 +66,7 @@ header{border-bottom:1px solid #cedad4;gap:12px;flex-wrap:wrap}
 dialog{border:0;padding:0;background:#fff;border-radius:14px;width:min(94vw,119vh,1440px);max-height:94dvh;color:inherit}
 dialog::backdrop{background:#092421cf}
 dialog section{padding:8px 16px;display:flex;align-items:center;gap:16px}
-dialog a{margin-left:auto;display:inline-flex;align-items:center;background:#17695e;color:#fff;font-weight:bold;text-decoration:none;border-radius:8px;padding:0 14px;min-height:36px;white-space:nowrap}dialog a:hover,dialog a:focus-visible{background:#104f47}
+dialog a{margin-left:auto;display:inline-flex;align-items:center;background:#17695e;color:#fff;font-weight:bold;text-decoration:none;border-radius:999px;padding:0 14px;min-height:36px;white-space:nowrap}dialog a:hover,dialog a:focus-visible{background:#104f47}
 dialog button{width:36px;height:36px}
 dialog img{border-radius:0;box-shadow:none}
 body:has(dialog[open]){overflow:hidden}
@@ -75,7 +75,7 @@ body:has(dialog[open]){overflow:hidden}
 <body class="grid">
 <header><div><small>MANDARIN ／ 華語好學網</small><h1>首頁風格提案</h1></div>
 </header>
-<div class="tools">6 種設計風格・14 種視覺方案<div class="hint">點選圖片放大預覽，按「另開網站」查看首頁頁面</div></div>
+<div class="tools">6 種設計風格・15 種視覺方案<div class="hint">點選圖片放大預覽，按「另開網站」查看首頁頁面</div></div>
 <main>
 <article class="current">
 <div class="preview"><img src="previews/style1-A-home.png" alt="款式 1"><a target="_blank" rel="noopener" href="style1-A/index.html">另開網站 ↗</a></div>
