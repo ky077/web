@@ -1,0 +1,4 @@
+avenue.png、breakfast.png、dadaocheng.png 為 OpenAI 生成的臺灣街頭初次見面、早餐店點餐與大稻埕聚會情境示意圖。
+visitor.png 由 OpenAI 以象山站實拍照為底移除站務人員、加入背包旅客。
+xiangshan-real.jpg https://www.pexels.com/photo/subway-station-xiangshan-in-taipei-17759795/
+ridges.svg、plum.svg 與書本圖示為專案向量插畫。

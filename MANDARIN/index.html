@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>華語好學網｜首頁風格提案</title>
+<title>首頁風格提案 ｜ 華語好學網 ｜ 免費、系統化、AI 輔助的華語自學</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#153c39;font-family:Arial,"Microsoft JhengHei",sans-serif;--w:min(76vw,91vh,1180px)}
 header,footer{width:min(90%,1260px);margin:auto;display:flex;align-items:center;justify-content:space-between}
@@ -21,13 +21,25 @@ article:not(.current) a{display:none}
 @media (hover:none),(pointer:coarse){article.current .preview a{opacity:1;transform:translate(-50%,-50%)}}
 
 .variant span{display:block;margin:0;padding:6px 0;font-size:13px;text-align:center}
-.choices button:after{top:0;bottom:auto;border-radius:6px 0 5px 0}
+
 @media(max-width:1150px){
  .choices:has(.variant:nth-child(6)){display:grid;grid-template-columns:repeat(3,1fr)}
  .choices:has(.variant:nth-child(6)) .variant{width:100%}
  .variant span{font-size:12px}
 }
 @media(max-width:500px){.variant{flex:1}}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog section{flex:none}
+dialog section a,dialog section button{flex:none}
+.preview-stage{position:relative;min-height:0;display:flex}
+.preview-scroll{width:100%;overflow:auto}
+dialog .step{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#153c39eb;color:white;box-shadow:0 2px 10px #0003;cursor:pointer;padding:0}
+.step[hidden]{display:none}
+.step:hover{background:#188478}
+.step::before{content:"";display:block;width:11px;height:11px;border:solid currentColor;border-width:0 3px 3px 0;margin:auto;transform:translateX(2px) rotate(135deg)}
+.step.prev{left:5px}
+.step.next{right:20px}
+.step.next::before{transform:translateX(-2px) rotate(-45deg)}
 </style><style>
 body{--w:min(76vw,80vh,1180px)}
 header{border-bottom:1px solid #cedad4;gap:12px;flex-wrap:wrap}
@@ -40,8 +52,8 @@ header{border-bottom:1px solid #cedad4;gap:12px;flex-wrap:wrap}
 .preview img{aspect-ratio:1.44;object-fit:cover;object-position:top}.choices{white-space:nowrap;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px}
 .variant{min-width:0;width:min(18%,96px)}
 .choices button{display:block;width:100%;height:auto;padding:0;margin:0;border-radius:7px;position:relative;border:none}
-.choices img{width:100%;aspect-ratio:2;object-fit:cover;object-position:left 48%;border-radius:7px;box-shadow:none;filter:none!important}
-.choices button:after{content:attr(data-letter);position:absolute;bottom:0;left:0;font:bold 12px Arial;color:white;background:#153c39;border-radius:0 5px 0 6px;padding:3px 6px}
+.choices img{width:100%;aspect-ratio:2;object-fit:cover;object-position:center top;border-radius:7px;box-shadow:none;filter:none!important}
+.choices button:after{content:attr(data-letter);position:absolute;top:0;bottom:0;left:0;display:grid;place-items:center;font:bold 12px/1 Arial;color:white;background:#153c39;border-radius:6px 0 0 6px;padding:0 6px}
 .choices button[aria-pressed=true],.choices button:hover{outline:3px solid #188478;outline-offset:2px}
 .grid .preview{cursor:zoom-in}
 @media(max-width:760px){body{--w:88vw}.grid main{grid-template-columns:1fr}.tools{font-size:12px}.tools button{width:31px;height:31px}.choices{gap:7px;font-size:12px}.caption{gap:8px;font-size:16px}.modes button{width:83px}.grid .hint{display:none}}
@@ -54,7 +66,7 @@ header{border-bottom:1px solid #cedad4;gap:12px;flex-wrap:wrap}
 dialog{border:0;padding:0;background:#fff;border-radius:14px;width:min(94vw,119vh,1440px);max-height:94dvh;color:inherit}
 dialog::backdrop{background:#092421cf}
 dialog section{padding:8px 16px;display:flex;align-items:center;gap:16px}
-dialog a{margin-left:auto;color:#17695e;font-weight:bold}
+dialog a{margin-left:auto;display:inline-flex;align-items:center;background:#17695e;color:#fff;font-weight:bold;text-decoration:none;border-radius:8px;padding:0 14px;min-height:36px;white-space:nowrap}dialog a:hover,dialog a:focus-visible{background:#104f47}
 dialog button{width:36px;height:36px}
 dialog img{border-radius:0;box-shadow:none}
 body:has(dialog[open]){overflow:hidden}
@@ -63,42 +75,50 @@ body:has(dialog[open]){overflow:hidden}
 <body class="grid">
 <header><div><small>MANDARIN ／ 華語好學網</small><h1>首頁風格提案</h1></div>
 </header>
-<div class="tools">5 種設計風格・13 種視覺方案<div class="hint">點選圖片放大預覽，按「另開網站」查看首頁頁面</div></div>
+<div class="tools">6 種設計風格・14 種視覺方案<div class="hint">點選圖片放大預覽，按「另開網站」查看首頁頁面</div></div>
 <main>
 <article class="current">
-<div class="preview"><img src="style5-1/public1280.png" alt="款式 1"><a target="_blank" rel="noopener" href="style5-1/index.html">另開網站 ↗</a></div>
+<div class="preview"><img src="previews/style1-A-home.png" alt="款式 1"><a target="_blank" rel="noopener" href="style1-A/index.html">另開網站 ↗</a></div>
 <div class="caption"><b>STYLE 01</b>極簡插畫</div>
 <div class="choices">
-<div class="variant"><button data-letter="A" data-url="style5-1/index.html" aria-label="A 語言地球" aria-pressed="true"><img src="style5-1/public1280.png" alt=""></button><span>語言地球</span></div>
-<div class="variant"><button data-letter="B" data-url="style5-2/index.html" aria-label="B 世界對話" aria-pressed="false"><img src="style5-2/public1280.png" alt=""></button><span>世界對話</span></div>
-<div class="variant"><button data-letter="C" data-url="style5-3/index.html" aria-label="C 文字星球" aria-pressed="false"><img src="style5-3/public1280.png" alt=""></button><span>文字星球</span></div>
-<div class="variant"><button data-letter="D" data-url="style5-4/index.html" aria-label="D 世界看見臺灣" aria-pressed="false"><img src="style5-4/public1280.png" alt=""></button><span>世界看見臺灣</span></div>
-<div class="variant"><button data-letter="E" data-url="style5-5/index.html" aria-label="E 遇見臺灣" aria-pressed="false"><img src="style5-5/public1280.png" alt=""></button><span>遇見臺灣</span></div>
-<div class="variant"><button data-letter="F" data-url="style5-6/index.html" aria-label="F 島嶼之聲" aria-pressed="false"><img src="style5-6/public1280.png" alt=""></button><span>島嶼之聲</span></div></div></article>
+<div class="variant"><button data-letter="A" data-url="style1-A/index.html" aria-label="A 語言地球" aria-pressed="true"><img src="previews/style1-A-home.png" alt=""></button><span>語言地球</span></div>
+<div class="variant"><button data-letter="B" data-url="style1-B/index.html" aria-label="B 世界對話" aria-pressed="false"><img src="previews/style1-B-home.png" alt=""></button><span>世界對話</span></div>
+<div class="variant"><button data-letter="C" data-url="style1-C/index.html" aria-label="C 文字漫遊" aria-pressed="false"><img src="previews/style1-C-home.png" alt=""></button><span>文字漫遊</span></div>
+<div class="variant"><button data-letter="D" data-url="style1-D/index.html" aria-label="D 世界臺灣" aria-pressed="false"><img src="previews/style1-D-home.png" alt=""></button><span>世界臺灣</span></div>
+<div class="variant"><button data-letter="E" data-url="style1-E/index.html" aria-label="E 遇見臺灣" aria-pressed="false"><img src="previews/style1-E-home.png" alt=""></button><span>遇見臺灣</span></div>
+<div class="variant"><button data-letter="F" data-url="style1-F/index.html" aria-label="F 島嶼之聲" aria-pressed="false"><img src="previews/style1-F-home.png" alt=""></button><span>島嶼之聲</span></div></div></article>
 <article class="current">
-<div class="preview"><img src="previews/style1.png" alt="款式 2"><a target="_blank" rel="noopener" href="style1-1/index.html">另開網站 ↗</a></div>
-<div class="caption"><b>STYLE 02</b>水彩插畫</div>
+<div class="preview"><img src="previews/style2-A-home.png" alt="款式 2"><a target="_blank" rel="noopener" href="style2-A/index.html">另開網站 ↗</a></div>
+<div class="caption"><b>STYLE 02</b>平面插畫</div>
 <div class="choices">
-<div class="variant"><button data-letter="A" data-url="style1-1/index.html" aria-label="A 同學交流" aria-pressed="true"><img src="previews/style1.png" alt=""></button><span>同學交流</span></div>
-<div class="variant"><button data-letter="B" data-url="style1-2/index.html" aria-label="B 山海共讀" aria-pressed="false"><img src="previews/style2.png" alt=""></button><span>山海共讀</span></div>
-<div class="variant"><button data-letter="C" data-url="style1-3/index.html" aria-label="C 校園會話" aria-pressed="false"><img src="previews/style3.png" alt=""></button><span>校園會話</span></div>
-<div class="variant"><button data-letter="D" data-url="style1-4/index.html" aria-label="D 臺灣市集" aria-pressed="false"><img src="previews/style4.png" alt=""></button><span>臺灣市集</span></div></div></article>
+<div class="variant"><button data-letter="A" data-url="style2-A/index.html" aria-label="A 同學交流" aria-pressed="true"><img src="previews/style2-A-home.png" alt=""></button><span>同學交流</span></div>
+<div class="variant"><button data-letter="B" data-url="style2-B/index.html" aria-label="B 環遊世界" aria-pressed="false"><img src="previews/style2-B-home.png" alt=""></button><span>環遊世界</span></div>
+<div class="variant"><button data-letter="C" data-url="style2-C/index.html" aria-label="C 校園會話" aria-pressed="false"><img src="previews/style2-C-home.png" alt=""></button><span>校園會話</span></div>
+<div class="variant"><button data-letter="D" data-url="style2-D/index.html" aria-label="D 臺灣市集" aria-pressed="false"><img src="previews/style2-D-home.png" alt=""></button><span>臺灣市集</span></div></div></article>
 <article class="current">
-<div class="preview"><img src="previews/style5.png" alt="款式 3"><a target="_blank" rel="noopener" href="style2-1/index.html">另開網站 ↗</a></div>
+<div class="preview"><img src="previews/style3-A-home.png" alt="款式 3"><a target="_blank" rel="noopener" href="style3-A/index.html">另開網站 ↗</a></div>
 <div class="caption"><b>STYLE 03</b>都會光影</div>
 </article>
 <article class="current">
-<div class="preview"><img src="previews/style6.png" alt="款式 4"><a target="_blank" rel="noopener" href="style3-1/index.html">另開網站 ↗</a></div>
+<div class="preview"><img src="previews/style4-A-home.png" alt="款式 4"><a target="_blank" rel="noopener" href="style4-A/index.html">另開網站 ↗</a></div>
 <div class="caption"><b>STYLE 04</b>清新綠意</div>
 </article>
 <article class="current">
-<div class="preview"><img src="previews/style7.png" alt="款式 5"><a target="_blank" rel="noopener" href="style4-1/index.html">另開網站 ↗</a></div>
+<div class="preview"><img src="previews/style5-A-home.png" alt="款式 5"><a target="_blank" rel="noopener" href="style5-A/index.html">另開網站 ↗</a></div>
 <div class="caption"><b>STYLE 05</b>島嶼風情</div>
+<div class="choices">
+<div class="variant"><button data-letter="A" data-url="style5-A/index.html" aria-label="A 山城光影" aria-pressed="true"><img src="previews/style5-A-home.png" alt=""></button><span>山城光影</span></div>
+<div class="variant"><button data-letter="B" data-url="style5-B/index.html" aria-label="B 山河淡彩" aria-pressed="false"><img src="previews/style5-B-home.png" alt=""></button><span>山河淡彩</span></div>
+</div></article>
+<article class="current">
+<div class="preview"><img src="previews/style6-A-home.png" alt="款式 6"><a target="_blank" rel="noopener" href="style6-A/index.html">另開網站 ↗</a></div>
+<div class="caption"><b>STYLE 06</b>生活寫實</div>
 </article>
 </main>
 <dialog aria-label="首頁放大預覽">
-<section><strong></strong><a target="_blank" rel="noopener">另開網站 ↗</a><button aria-label="關閉預覽" autofocus>×</button></section>
-<img alt="首頁截圖">
+<section><strong aria-live="polite"></strong><a target="_blank" rel="noopener">另開網站 ↗</a><button aria-label="關閉預覽" autofocus>×</button></section>
+<div class="preview-stage"><div class="preview-scroll"><img alt="首頁截圖">
+</div><button type="button" class="step prev" aria-label="上一個子風格" hidden></button><button type="button" class="step next" aria-label="下一個子風格" hidden></button></div>
 </dialog>
 <script>
 const modal=document.querySelector('dialog')
@@ -116,11 +136,31 @@ document.querySelectorAll('.preview').forEach((box,i)=>{
  img.tabIndex=0
  img.setAttribute('role','button')
  img.setAttribute('aria-label','放大預覽款式 '+(i+1))
- img.onclick=()=>{
+ const variants=[...box.closest('article').querySelectorAll('.choices button')]
+ const refresh=()=>{
   modal.querySelector('img').src=img.src
   modal.querySelector('a').href=box.querySelector('a').href
   const selected=box.parentElement.querySelector('[aria-pressed=true]')
   modal.querySelector('strong').textContent=box.nextElementSibling.textContent+(selected?' · '+selected.getAttribute('aria-label'):'')
+  modal.querySelector('.preview-scroll').scrollTop=0
+ }
+ img.onclick=()=>{
+  const move=delta=>{
+   const current=variants.findIndex(btn=>btn.matches('[aria-pressed=true]'))
+   variants[(current+delta+variants.length)%variants.length].click()
+   refresh()
+  }
+  modal.querySelectorAll('.step').forEach(btn=>{
+   btn.hidden=variants.length<2
+   btn.onclick=()=>move(btn.matches('.next')?1:-1)
+  })
+  modal.onkeydown=e=>{
+   if(variants.length>1 && ['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    move(e.key==='ArrowLeft'?-1:1)
+   }
+  }
+  refresh()
   modal.showModal()
  }
  img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}}

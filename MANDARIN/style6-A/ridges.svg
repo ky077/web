@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 240" preserveAspectRatio="none">
+<defs>
+<filter id="ink" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".018 .04" numOctaves="5" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="21"/><feGaussianBlur stdDeviation=".65"/></filter>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#7c8267"/><stop offset="1" stop-color="#ece4d3"/></linearGradient>
+<path id="ridge" d="M-30 37L29 57 54 45 98 77 132 87 180 137 218 119 265 157 309 150 360 179 440 168 523 196 563 181 641 210 750 204 920 255H-30Z"/>
+</defs>
+<g filter="url(#ink)" fill="url(#wash)">
+<use href="#ridge" opacity=".21"/><use href="#ridge" transform="translate(0 83) scale(.85 .72)" opacity=".27"/>
+<use href="#ridge" transform="translate(0 134) scale(.64 .55)" opacity=".38"/>
+<use href="#ridge" transform="translate(1600 -18) scale(-1.08 1.13)" opacity=".21"/>
+<use href="#ridge" transform="translate(1600 52) scale(-.87 .9)" opacity=".32"/>
+<use href="#ridge" transform="translate(1600 125) scale(-.68 .6)" opacity=".42"/>
+</g></svg>
