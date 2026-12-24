@@ -54,7 +54,11 @@ header #voting .account{grid-column:4;grid-row:1/3;align-self:center}
 @media(prefers-reduced-motion:reduce){#scores[open]{animation:none}}
 #scores::backdrop{background:#0c282654}
 #scores form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#f4f4ee;padding:15px 0;border-bottom:1px solid #aac1ba}
+#scores form{flex-wrap:wrap;gap:10px}
 #scores h2{font-size:19px;margin:0}
+#scores .summary{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px}
+#scores select{font-size:14px;height:36px;padding:0 8px;background:white}
+#scores li span{min-width:3ch;text-align:left;font-weight:bold}
 #scores ol{list-style:none;margin:0;padding:0}
 #scores li button{width:100%;height:auto;margin:0;border:0;border-radius:0;background:transparent;color:#153c39;font:inherit;display:flex;align-items:center;gap:10px;padding:11px 6px;border-bottom:1px solid #153c391c;font-variant-numeric:tabular-nums}
 #scores b{margin-left:auto}
@@ -79,18 +83,29 @@ body:has(#scores[open]){overflow:hidden}
 </nav>
 <img alt=""></main>
 <dialog id="scores" aria-labelledby="scoresTitle">
-<form method="dialog"><h2 id="scoresTitle">各款按讚數</h2><button autofocus aria-label="關閉按讚數">×</button></form>
+<form method="dialog"><h2 id="scoresTitle">各款按讚數</h2><button autofocus aria-label="關閉按讚數">×</button>
+<div class="summary">
+ <span aria-live="polite">總投票數 <strong id="voteTotal">—</strong></span>
+ <select aria-label="排序方式"><option value="rank">票數由高到低</option><option value="id">依提案編號</option></select>
+</div>
+</form>
 <ol></ol>
 </dialog>
 <script>
 const styles = '1-A 1-B 1-C 1-D 1-E 1-F 2-A 2-B 2-C 2-D 3-A 4-A 5-A 5-B 6-A'.split(' ')
 const panel=document.querySelector('#scores')
 const list=panel.querySelector('ol')
-for(const id of styles){
+const names='語言地球 世界對話 文字漫遊 世界臺灣 遇見臺灣 島嶼之聲 同學交流 環遊世界 校園會話 臺灣市集 都會光影 清新綠意 山城光影 山河淡彩 生活寫實'.split(' ')
+const order=panel.querySelector('select')
+const total=panel.querySelector('#voteTotal')
+const observer=new MutationObserver(updateScores)
+const rows=styles.map((id,index)=>{
  const row=document.createElement('li')
  const jump=document.createElement('button')
  jump.type='button'
- jump.textContent='款式 '+id
+ const code=document.createElement('span')
+ code.textContent=id
+ jump.append(code,' '+names[index])
  jump.onclick=()=>{
   panel.close()
   show(styles.indexOf(id))
@@ -101,7 +116,21 @@ for(const id of styles){
  jump.append(count)
  row.append(jump)
  list.append(row)
+ observer.observe(count,{childList:true})
+ return {row,count,index}
+})
+function updateScores(){
+ const entries=rows.map(item=>({...item,votes:Number(item.count.textContent)}))
+ if(entries.some(item=>!Number.isFinite(item.votes)))return
+ total.textContent=entries.reduce((sum,item)=>sum+item.votes,0)
+ if(order.value==='rank')entries.sort((a,b)=>b.votes-a.votes || a.index-b.index)
+ const focused=document.activeElement
+ entries.forEach(({row},i)=>{
+  if(list.children[i]!==row)list.insertBefore(row,list.children[i])
+ })
+ if(list.contains(focused) && focused!==document.activeElement)focused.focus({preventScroll:true})
 }
+order.onchange=()=>{updateScores();panel.scrollTop=0}
 document.querySelector('#scoresOpen').onclick=()=>panel.showModal()
 panel.onclick=e=>{if(e.clientX>panel.getBoundingClientRect().right)panel.close()}
 const picker = document.querySelector('select')
