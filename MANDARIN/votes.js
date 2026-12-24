@@ -37,9 +37,25 @@ for(const choice of document.querySelectorAll('.variant [data-letter]')){
  frame.append(choice)
  add(frame,choice.querySelector('img'))
 }
+const account=document.createElement('section'),avatar=document.createElement('section')
+account.className='account';avatar.className='avatar'
+login.before(account);account.append(avatar,login)
+function profile(u){
+ account.classList.toggle('online',!!u)
+ avatar.title=u?.displayName|| (u?'已登入':'未登入')
+ const fallback=()=>{avatar.textContent=u?(Array.from(u.displayName||'G')[0]):'G'}
+ fallback()
+ if(u?.photoURL?.startsWith('https://')){
+  const photo=new Image()
+  photo.alt='Google 頭像';photo.referrerPolicy='no-referrer'
+  photo.onerror=()=>{if(photo.parentNode===avatar)fallback()}
+  photo.src=u.photoURL;avatar.replaceChildren(photo)
+ }
+}
+let countsError='', ballotError=''
 function render(){
  const n=Object.keys(picks).length
- status.textContent=error||(!config?'投票尚未開放':busy?'處理中…':!ready?'載入中…':user?'已選 '+n+' / 5':'登入後可按讚')
+ status.textContent=countsError||ballotError||error||(!config?'投票尚未開放':busy?'處理中…':!ready?'載入中…':user?'已選 '+n+' / 5':'登入後可按讚')
  login.textContent=user?'登出':'Google 登入'
  login.disabled=busy
  for(const {btn,id} of controls){
@@ -58,14 +74,17 @@ try{
  const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-'
  const [app,a,f]=await Promise.all(['app','auth','firestore'].map(x=>import(base+x+'.js')))
  A=a; F=f
- const project=app.initializeApp(config)
- auth=A.getAuth(project)
+ const project=app.initializeApp(config,"mandarin-page")
+ auth=A.initializeAuth(project,{persistence:A.inMemoryPersistence,popupRedirectResolver:A.browserPopupRedirectResolver})
  db=F.getFirestore(project)
 }catch(e){error='投票服務無法載入';render();return}
 const ballot=uid=>F.doc(db,'mandarinVotes',uid)
 let stop,loaded=false,known=false
-function update(){ready=known&&loaded;render()}
-function fail(e){console.warn(e.code);error='投票連線失敗，請重新整理';ready=false;render()}
+function update(){ready=known&&loaded&&!countsError&&!ballotError;render()}
+function failure(e){
+ console.warn(e.code)
+ return e.code==='permission-denied'?'投票權限不足，請聯絡管理員':'投票連線失敗，請重新整理'
+}
 F.onSnapshot(F.collection(db,'mandarinCounts'),snap=>{
  counts={}
  for(const key of '1-A 1-B 1-C 1-D 1-E 1-F 2-A 2-B 2-C 2-D 3-A 4-A 5-A 5-B 6-A'.split(' ')) counts[key]=0
@@ -74,31 +93,76 @@ F.onSnapshot(F.collection(db,'mandarinCounts'),snap=>{
   label.textContent=counts[label.dataset.voteCount]??0
  }
  loaded=true;update()
-},fail)
+},e=>{countsError=failure(e);update()})
+const idleMs=20*60*1000
+let deadline=0,timer,leaving=false
+async function logout(){
+ clearTimeout(timer)
+ deadline=0
+ stop?.();stop=null
+ user=null;picks={};known=false;profile(null);update()
+ return A.signOut(auth)
+}
+function expire(){
+ if(!user||!deadline||Date.now()<deadline)return false
+ logout().catch(()=>location.reload())
+ error='閒置 20 分鐘，已登出';render()
+ return true
+}
+function activity(){
+ if(!user||expire())return
+ deadline=Date.now()+idleMs
+ clearTimeout(timer);timer=setTimeout(expire,idleMs)
+}
+for(const event of ['pointerdown','keydown','wheel','touchmove','pointermove'])
+ window.addEventListener(event,activity,{passive:true,capture:true})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)expire()})
+window.addEventListener('focus',expire)
+window.addEventListener('pagehide',()=>{leaving=true;if(user)logout().catch(()=>{})})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 A.onAuthStateChanged(auth,u=>{
- stop?.()
- user=u;picks={};known=!u;login.hidden=false;update()
+ stop?.();ballotError=''
+ user=u;profile(u);if(u)activity();picks={};known=!u;login.hidden=false;update()
  if(u)stop=F.onSnapshot(ballot(u.uid),snap=>{
   picks=snap.data()?.picks||{};known=true;update()
- },fail)
+ },e=>{if(user?.uid===u.uid){ballotError=failure(e);update()}})
 })
-login.onclick=()=>perform(()=>user?A.signOut(auth):signin())
+login.onclick=()=>perform(()=>user?logout():signin())
 async function signin(){
- return (await A.signInWithPopup(auth,new A.GoogleAuthProvider())).user
+ const provider=new A.GoogleAuthProvider()
+ provider.setCustomParameters({prompt:'select_account'})
+ const result=await A.signInWithPopup(auth,provider)
+ await result.user.getIdToken()
+ return result.user
 }
 async function perform(fn){
  busy=true;error='';render()
  try{await fn()}catch(e){
  console.warn(e.code)
- error=e.message==='limit'?'最多選五款，請先取消一款':e.code?.startsWith('auth/')?'登入未完成，請重試':'操作未完成，請確認連線後重試'
+ const messages={
+  'permission-denied':'投票未儲存，請確認投票規則',
+  'auth/popup-blocked':'請允許彈出視窗後再登入',
+  'auth/popup-closed-by-user':'已取消登入',
+  'auth/network-request-failed':'登入連線中斷，請重試',
+  'unavailable':'服務暫時無法連線，請確認票數後重試',
+  'aborted':'多人同時更新，請確認票數後重試',
+  'resource-exhausted':'服務額度或流量已達上限',
+  'offline':'目前離線，請連線後再投票'
+ }
+ error=e.message==='limit'?'最多選五款，請先取消一款':messages[e.code]||('操作未完成（'+(e.code||e.name)+'）')
  }finally{busy=false;render()}
 }
 function vote(key){
  const removing=!!picks[key]
  perform(async()=>{
+  if(!navigator.onLine)throw {code:'offline'}
   const u=user||await signin()
   const ref=ballot(u.uid),total=F.doc(db,'mandarinCounts',key)
-  await F.runTransaction(db,async tx=>{
+  // Keep the original intent on retry, even if the first commit succeeded.
+  for(let attempt=0;attempt<3;attempt++){
+   if(leaving||auth.currentUser?.uid!==u.uid||expire())return
+   try{
+    await F.runTransaction(db,async tx=>{
    const next={...(await tx.get(ref)).data()?.picks}
    if(!!next[key]!==removing)return
    if(removing)delete next[key]
@@ -107,8 +171,15 @@ function vote(key){
    const count=(await tx.get(total)).data()?.count||0
    tx.set(ref,{picks:next,last:key})
    tx.set(total,{count:count+(removing?-1:1)})
-  })
+    },{maxAttempts:5})
+    return
+   }catch(e){
+    if(attempt===2)throw e
+    if(attempt===0&&['unauthenticated','permission-denied'].includes(e.code))await u.getIdToken(true)
+    else if(!['aborted','unavailable','deadline-exceeded','internal'].includes(e.code))throw e
+    await new Promise(resolve=>setTimeout(resolve,400*(attempt+1)))
+   }
+  }
  })
 }
 })()
-
