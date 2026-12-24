@@ -13,8 +13,7 @@ bar.id='voting'
 bar.innerHTML='<small>每個 Google 帳號最多選 3 款，按紅心可取消</small><output aria-live="polite"></output><button type="button" hidden></button>'
 const header=document.querySelector('header')
 const carousel=document.querySelector('#prev')
-if(carousel) header.append(bar)
-else header.after(bar)
+header.append(bar)
 const status=bar.querySelector('output'), login=bar.querySelector('button')
 let user, picks={}, counts={}, ready=false, busy=false, error=''
 const controls=[]
@@ -22,18 +21,21 @@ function add(parent,source){
  const btn=document.createElement('button')
  btn.type='button'
  btn.className='heart'
- parent.append(btn)
+ btn.innerHTML='<i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 13 2 7.8A5.4 5.4 0 0 1 12 5.2A5.4 5.4 0 0 1 22 7.8C22 13 15 18 12 21Z"/></svg>'
+ parent.prepend(btn)
  const id=()=>source.getAttribute('src').match(/style(\d-[A-F])-home/)[1]
  controls.push({btn,id})
  btn.onclick=()=>vote(id())
  new MutationObserver(render).observe(source,{attributes:true,attributeFilter:['src']})
 }
-if(carousel) add(bar,document.querySelector('main img'))
-for(const article of document.querySelectorAll('article')){
- const row=document.createElement('aside')
- row.className='voteRow'
- article.querySelector('.caption').after(row)
- add(row,article.querySelector('.preview img'))
+if(carousel) add(document.querySelector('main nav'),document.querySelector('main img'))
+for(const box of document.querySelectorAll('article .preview')) add(box,box.querySelector('img'))
+for(const choice of document.querySelectorAll('.variant [data-letter]')){
+ const frame=document.createElement('div')
+ frame.className='thumb'
+ choice.before(frame)
+ frame.append(choice)
+ add(frame,choice.querySelector('img'))
 }
 function render(){
  const n=Object.keys(picks).length
@@ -42,7 +44,9 @@ function render(){
  login.disabled=busy
  for(const {btn,id} of controls){
   const key=id(), active=!!picks[key]
-  btn.textContent=(active?'♥ ':'♡ ')+key+' · '+(counts[key]??'—')+' 讚'
+  const count=counts[key]??'—'
+  btn.firstChild.textContent=count
+  btn.setAttribute('aria-label',key+'，'+count+' 讚，'+(active?'取消按讚':'按讚'))
   btn.setAttribute('aria-pressed',String(active))
   btn.disabled=!ready||busy||(!active&&n>=3)
  }
