@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首頁提案輪播 ｜ 華語好學網</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ee;color:#153c39;font:16px Arial,"Microsoft JhengHei",sans-serif}
+header{position:sticky;top:0;background:#f4f4ee;border-bottom:1px solid #153c3926}
+nav,main{width:min(95%,1440px);margin:auto}
+nav,div{display:flex;align-items:center;gap:10px}
+nav{justify-content:space-between;padding:14px 0;flex-wrap:wrap}
+h1{font-size:21px;margin:0}
+small{display:block;font:700 11px Arial;letter-spacing:.18em;color:#287469;margin-bottom:4px}
+button,select,a{border:1px solid #aac1ba;color:inherit;background:transparent;border-radius:24px;font:inherit;padding:0 15px;height:42px;cursor:pointer}
+button{width:42px;padding:0;font-size:22px}
+button:hover,a{background:#17695e;color:white}
+a{display:grid;place-items:center;text-decoration:none;font-size:14px}
+output{font: bold 14px Arial;white-space:nowrap}
+main{padding:16px 0 36px}
+img{display:block;width:100%;height:auto;box-shadow:0 5px 18px #153c391a}
+@media(max-width:680px){
+div{width:100%;justify-content:space-between;gap:4px}
+h1{font-size:17px}small{display:inline;margin-right:10px}
+select,a{padding:0 8px;font-size:13px}
+nav{padding:9px 0}main{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="預覽圖輪播">
+<h1><small>華語好學網</small>首頁風格提案</h1>
+<div>
+<button id="prev" aria-label="上一張">←</button>
+<output aria-live="polite"></output>
+<button id="next" aria-label="下一張">→</button>
+<select aria-label="選擇款式"></select>
+<a target="_blank" rel="noopener">另開網站 ↗</a>
+</div>
+</nav>
+</header>
+<main><img alt=""></main>
+<script>
+const styles = '1-A 1-B 1-C 1-D 1-E 1-F 2-A 2-B 2-C 2-D 3-A 4-A 5-A 5-B 6-A'.split(' ')
+const picker = document.querySelector('select')
+const photo = document.querySelector('img')
+styles.forEach(id => picker.add(new Option('款式 '+id,id)))
+function show(index){
+  const i = (index + styles.length) % styles.length
+  const id = styles[i]
+  picker.selectedIndex = i
+  photo.alt = '款式 '+id+' 首頁完整預覽'
+  photo.src = 'previews2/style'+id+'-home.png'
+  document.querySelector('a').href = 'style'+id+'/index.html'
+  document.querySelector('output').textContent = String(i+1).padStart(2,'0')+' / '+styles.length
+  window.scrollTo(0,0)
+}
+function step(delta){ show(picker.selectedIndex + delta) }
+document.querySelector('#prev').onclick = () => step(-1)
+document.querySelector('#next').onclick = () => step(1)
+picker.onchange = () => show(picker.selectedIndex)
+document.addEventListener('keydown', e => {
+  if(e.target === picker || e.altKey || e.ctrlKey || e.metaKey) return
+  if(e.key === 'ArrowLeft') step(-1)
+  if(e.key === 'ArrowRight') step(1)
+})
+let start
+photo.ontouchstart = e => { start = e.touches.length === 1 ? e.touches[0] : null }
+photo.ontouchend = e => {
+  if(!start || window.visualViewport?.scale > 1) return
+  const end = e.changedTouches[0]
+  const dx = end.clientX - start.clientX
+  if(Math.abs(dx) > Math.max(55, Math.abs(end.clientY-start.clientY)*2)) step(dx<0 ? 1 : -1)
+  start = null
+}
+show(0)
+</script>
+</body>
+</html>
