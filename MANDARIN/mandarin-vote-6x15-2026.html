@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首頁提案投票統計｜華語好學網</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ee;color:#153c39;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,93%);margin:32px auto}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-weight:bold;letter-spacing:2px}a{color:#17695e;font-size:14px;letter-spacing:0}
+section{background:#124c46;color:white;padding:28px 4%;border-radius:20px;margin:22px 0;flex-wrap:wrap}
+small{color:#b9e3d6;letter-spacing:2px}h1,h2{margin:4px 0;font-size:clamp(23px,3vw,32px)}h2{font-size:20px}
+strong{font-size:40px;color:#ffe29d;margin-right:8px}
+nav{flex-wrap:wrap;margin:22px 0 12px}
+button,select{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #b8cfca;color:inherit;background:white;border-radius:9px;cursor:pointer}
+button:hover{background:#e0eee9}
+output,footer{font-size:14px;color:#486861}
+article{background:white;border-radius:16px;overflow:hidden;border:1px solid #dae3df}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:13px 2%;border-bottom:1px solid #edf1ee}
+th{font-size:13px;background:#e5eee9;color:#42645f;white-space:nowrap}
+:is(th,td):first-child{text-align:center;width:10%}
+:is(th,td):nth-child(2){text-align:left;width:32%}
+td:nth-child(3){width:36%}
+td:nth-child(4){font-weight:bold}
+b{display:inline-block;width:48px;color:#247567}
+i,em{display:block;height:10px;border-radius:6px;background:#eff3f0}
+em{background:#339b88}
+.top{background:#fff9eb}.top em{background:#e4a331}
+footer{margin:16px 0}
+@media(max-width:620px){td,th{padding:10px 1%;font-size:13px}td:nth-child(3){width:22%}b{display:block}section{display:block}strong{font-size:30px}header{font-size:14px}nav{gap:6px}}
+.proposal{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.proposal img{width:68px;height:40px;object-fit:cover;object-position:top;border:1px solid #153c3926;border-radius:5px;background:white}
+@media(max-width:850px){.proposal b{display:block}.proposal{gap:6px}}
+@media(max-width:620px){.proposal img{width:46px;height:30px}.proposal{gap:4px}}
+@media(max-width:360px){.proposal{flex-direction:column;align-items:start}}
+</style>
+<main>
+<header>華語好學網 <a href="index.html">返回投票頁 ↗</a></header>
+<section><div><small>首頁風格提案 ／ 6 種風格・15 款設計</small><h1>投票統計</h1><div id="leader">正在讀取排名…</div></div>
+<div>總票數　<strong id="total">—</strong>票</div></section>
+<nav><h2>提案排名</h2><div><select id="order" aria-label="排序方式"><option value="rank">票數由高到低</option><option value="id">依提案編號</option></select> <button id="refresh">更新票數</button></div></nav>
+<article><table><thead><tr><th>名次</th><th>設計提案</th><th>得票分布</th><th>票數</th><th>占比</th></tr></thead><tbody id="rows"></tbody></table></article>
+<footer><output id="status" aria-live="polite">連線中…</output><p>每個帳號最多可選 5 款，總票數為各款得票加總。同票並列，未得票的提案不列名次。占比按總票數計算。</p></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const keys='1-A 1-B 1-C 1-D 1-E 1-F 2-A 2-B 2-C 2-D 3-A 4-A 5-A 5-B 6-A'.split(' ')
+const names='語言地球 世界對話 文字漫遊 世界臺灣 遇見臺灣 島嶼之聲 同學交流 環遊世界 校園會話 臺灣市集 都會光影 清新綠意 山城光影 山河淡彩 生活寫實'.split(' ')
+let data,updated=''
+function render(){
+ if(!data)return
+ const sorted=[...data].sort((a,b)=>b-a)
+ const sum=data.reduce((a,b)=>a+b,0)
+ const ids=keys.map((_,i)=>i)
+ if(get('order').value==='rank')ids.sort((a,b)=>data[b]-data[a])
+ const winners=ids.filter(i=>data[i]===sorted[0])
+ get('total').textContent=sum.toLocaleString()
+ get('leader').textContent=!sum?'目前尚無人投票':winners.length>1?winners.length+' 款並列第一，各得 '+sorted[0]+' 票':'目前領先　'+keys[winners[0]]+' '+names[winners[0]]+' · '+sorted[0]+' 票'
+ get('rows').innerHTML=ids.map(i=>{
+ const n=data[i],rank=n?sorted.indexOf(n)+1:'—'
+ return `<tr class="${rank===1?'top':''}"><td>${rank}</td><td><div class="proposal"><img src="previews/style${keys[i]}-home.png" alt="" decoding="async" onerror="this.onerror=null;this.src='../'+this.getAttribute('src')"><span><b>${keys[i]}</b>${names[i]}</span></div></td><td><i><em style="width:${100*n/(sorted[0]||1)}%"></em></i></td><td>${n}</td><td>${(100*n/(sum||1)).toFixed(1)}%</td></tr>`
+ }).join('')
+}
+async function refresh(){
+ const button=get('refresh'),status=get('status')
+ if(button.disabled)return
+ button.disabled=true
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),12000)
+ try{
+ const response=await fetch('https://firestore.googleapis.com/v1/projects/mandarin-74676/databases/(default)/documents/mandarinCounts?pageSize=100',{cache:'no-store',signal:controller.signal})
+ if(!response.ok)throw Error(response.status)
+ const result=await response.json()
+ if(result.nextPageToken)throw Error('Incomplete')
+ const counts=keys.map(()=>0)
+ for(const doc of result.documents||[]){
+ const i=keys.indexOf(doc.name.split('/').pop())
+ if(i<0)continue
+ const count=Number(doc.fields.count.integerValue)
+ if(!Number.isSafeInteger(count)||count<0)throw Error('Invalid count')
+ counts[i]=count
+ }
+ data=counts
+ render()
+ updated=new Date().toLocaleString('zh-TW',{hour12:false})
+ status.textContent='最後更新 '+updated+'　每 30 秒自動更新'
+ }catch(error){
+ if(!data)get('leader').textContent='暫時無法取得排名'
+ status.textContent='票數讀取失敗，請檢查連線或稍後重試。'+(updated?'目前顯示 '+updated+' 的資料。':'')
+ }finally{clearTimeout(timer);button.disabled=false}
+}
+get('order').onchange=render
+get('refresh').onclick=refresh
+refresh()
+setInterval(()=>{if(!document.hidden)refresh()},30000)
+</script>
+</html>
