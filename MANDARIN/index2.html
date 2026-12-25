@@ -55,6 +55,8 @@ header #voting .account{grid-column:4;grid-row:1/3;align-self:center}
 #scores::backdrop{background:#0c282654}
 #scores form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#f4f4ee;padding:15px 0;border-bottom:1px solid #aac1ba}
 #scores form{flex-wrap:wrap;gap:10px}
+#currentStyle{margin-right:auto;white-space:nowrap;font-size:clamp(14px,2vw,17px)}
+main nav .heart + #currentStyle{margin-left:calc(1em - 6px)} /* 含導覽列原有的 6px 間距 */
 #scores h2{font-size:19px;margin:0}
 #scores .summary{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px}
 #scores select{font-size:14px;height:36px;padding:0 8px;background:white}
@@ -74,6 +76,7 @@ body:has(#scores[open]){overflow:hidden}
 </header>
 <main>
 <nav aria-label="預覽圖輪播">
+<strong id="currentStyle" aria-live="polite"></strong>
 <div>
 <button id="prev" aria-label="上一張">←</button>
 <output aria-live="polite"></output>
@@ -98,6 +101,8 @@ const panel=document.querySelector('#scores')
 const list=panel.querySelector('ol')
 const names='語言地球 世界對話 文字漫遊 世界臺灣 遇見臺灣 島嶼之聲 同學交流 環遊世界 校園會話 臺灣市集 都會光影 清新綠意 山城光影 山河淡彩 生活寫實'.split(' ')
 const prefixes={'1':'極簡','2':'插畫','3':'時尚','4':'自然','5':'水彩','6':'攝影'}
+const styleNames=styles.map((id,i)=>prefixes[id.split('-')[0]]+'・'+names[i])
+const currentStyle=document.querySelector('#currentStyle')
 const order=panel.querySelector('select')
 const total=panel.querySelector('#voteTotal')
 const observer=new MutationObserver(updateScores)
@@ -110,8 +115,7 @@ const rows=styles.map((id,index)=>{
  code.className='code'
  const name=document.createElement('span')
  name.className='name'
- const prefix=prefixes[id.split('-')[0]]
- name.textContent=(prefix ? prefix+'・' : '')+names[index]
+ name.textContent=styleNames[index]
  jump.append(code,name)
  jump.onclick=()=>{
   panel.close()
@@ -147,6 +151,7 @@ function show(index){
   const i = (index + styles.length) % styles.length
   const id = styles[i]
   picker.selectedIndex = i
+  currentStyle.textContent=styleNames[i]
   photo.alt = '款式 '+id+' 首頁完整預覽'
   photo.src = 'previews2/style'+id+'-home.png'
   document.querySelector('a').href = 'style'+id+'/index.html'
