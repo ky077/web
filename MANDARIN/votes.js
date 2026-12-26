@@ -13,6 +13,9 @@ bar.id='voting'
 bar.innerHTML='<small>每個 Google 帳號最多選 3 ~ 5 款，僅可取消自己的讚</small><output aria-live="polite"></output><button type="button" hidden></button>'
 const header=document.querySelector('header')
 const carousel=document.querySelector('#prev')
+const confirmLogout=document.querySelector('#confirmLogout')
+const voteLimit=document.querySelector('#voteLimit')
+const signingOut=document.querySelector('#signingOut')
 header.append(bar)
 const status=bar.querySelector('output'), login=bar.querySelector('button')
 let user, picks={}, counts={}, ready=false, busy=false, error=''
@@ -57,7 +60,7 @@ function render(){
  const n=Object.keys(picks).length
  status.textContent=countsError||ballotError||error||(!config?'投票尚未開放':busy?'處理中…':!ready?'載入中…':user?'已選 '+n+' / 5':'登入後可按讚')
  login.textContent=user?'登出':'Google 登入'
- login.disabled=busy
+ login.disabled=busy||!!(confirmLogout&&user&&!known&&!ballotError)
  for(const {btn,id} of controls){
   const key=id(), active=!!user && picks[key]===true
   const count=counts[key]??'—'
@@ -65,7 +68,7 @@ function render(){
   btn.title=active?'取消我自己的讚':'按讚'
   btn.setAttribute('aria-label',key+'，'+count+' 讚，'+btn.title)
   btn.setAttribute('aria-pressed',String(active))
-  btn.disabled=!ready||busy||(!active&&n>=5)
+  btn.disabled=!ready||busy||(!voteLimit&&!active&&n>=5)
  }
 }
 render()
@@ -122,6 +125,7 @@ window.addEventListener('focus',expire)
 window.addEventListener('pagehide',()=>{leaving=true;if(user)logout().catch(()=>{})})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 A.onAuthStateChanged(auth,u=>{
+ if(!u){confirmLogout?.close();voteLimit?.close()}
  stop?.();ballotError=''
  user=u;profile(u);if(u)activity();picks={};known=!u;login.hidden=false;update()
  if(u)stop=F.onSnapshot(ballot(u.uid),snap=>{
@@ -129,7 +133,27 @@ A.onAuthStateChanged(auth,u=>{
   picks=snap.data()?.picks||{};known=true;update()
  },e=>{if(user?.uid===u.uid){ballotError=failure(e);update()}})
 })
-login.onclick=()=>perform(()=>user?logout():signin())
+function manualLogout(){
+ if(!user||busy||expire())return
+ perform(async()=>{
+  signingOut.showModal()
+  const delay=new Promise(resolve=>setTimeout(resolve,650))
+  try{await A.signOut(auth)}
+  finally{await delay;signingOut.close()}
+ })
+}
+if(confirmLogout){
+ signingOut.oncancel=e=>e.preventDefault()
+ confirmLogout.onclose=()=>{
+  if(confirmLogout.returnValue==='logout')manualLogout()
+ }
+}
+login.onclick=()=>{
+ if(!user||!confirmLogout)return perform(()=>user?logout():signin())
+ if(!known||Object.keys(picks).length>=3)return manualLogout()
+ confirmLogout.returnValue=''
+ confirmLogout.showModal()
+}
 async function signin(){
  const provider=new A.GoogleAuthProvider()
  provider.setCustomParameters({prompt:'select_account'})
@@ -140,6 +164,7 @@ async function signin(){
 async function perform(fn){
  busy=true;error='';render()
  try{await fn()}catch(e){
+ if(e.message==='limit'&&voteLimit){voteLimit.showModal();return}
  console.warn(e.code)
  const messages={
   'permission-denied':'投票未儲存，請確認投票規則',
@@ -157,6 +182,7 @@ async function perform(fn){
 function vote(key){
  if(!ready||busy||leaving||expire())return
  const removing=!!user && picks[key]===true
+ if(voteLimit&&!removing&&Object.keys(picks).length>=5)return voteLimit.showModal()
  perform(async()=>{
   if(!navigator.onLine)throw {code:'offline'}
   const u=user||await signin()

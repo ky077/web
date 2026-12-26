@@ -27,7 +27,7 @@ select,a{padding:0 8px;font-size:13px}
 nav{padding:9px 0}main{padding-top:8px}
 }
 </style>
-<link rel="stylesheet" href="votes.css?v=3"><script defer src="votes.js?v=8"></script><style>
+<link rel="stylesheet" href="votes.css?v=3"><script defer src="votes.js?v=9"></script><style>
 header:has(#voting){
  display:grid;grid-template-columns:auto auto 1fr auto;align-items:baseline;
  gap:0 12px;padding:3vh max(2.5%, (100% - 1440px)/2) 2vh
@@ -67,7 +67,18 @@ main nav .heart + #currentStyle{margin-left:calc(1em - 6px)} /* 含導覽列原�
 #scores b{margin-left:auto}
 #scores li button:hover,#scores li button:focus-visible{color:#008044;background:#e5f2e8}
 #scores li button::after{content:"♥";color:#cb203e;font:21px Arial}
-body:has(#scores[open]){overflow:hidden}
+body:has(dialog[open]){overflow:hidden}
+.notice{width:min(380px,92vw);padding:26px 20px;border:0;border-radius:18px;background:#fff;color:inherit;text-align:center;box-shadow:0 12px 48px #102e2c36}
+.notice::backdrop{background:#0c282667}
+.notice h2{font-size:18px;line-height:1.6;margin:0;text-wrap:balance}
+.notice p{font-size:15px;margin:8px 0 0}
+.notice form{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.notice button{width:auto;padding:0 18px;font-size:15px}
+.notice button:last-child{background:#17695e;color:white;border-color:#17695e}
+#signingOut{width:min(230px,90vw)}
+#signingOut::before{content:"";display:block;margin:0 auto 14px;width:32px;height:32px;border:4px solid #dcece7;border-top-color:#17695e;border-radius:50%;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#signingOut::before{animation:none}}
 </style></head>
 <body>
 <header>
@@ -95,6 +106,16 @@ body:has(#scores[open]){overflow:hidden}
 </form>
 <ol></ol>
 </dialog>
+<dialog class="notice" id="confirmLogout" aria-labelledby="logoutTitle">
+ <h2 id="logoutTitle">您尚未選滿 3 個愛心，確定要登出嗎？</h2>
+ <form method="dialog"><button autofocus>繼續挑選</button><button value="logout">確認登出</button></form>
+</dialog>
+<dialog class="notice" id="voteLimit" aria-labelledby="limitTitle" aria-describedby="limitHelp">
+ <h2 id="limitTitle">您已選滿 5 個愛心囉！</h2>
+ <p id="limitHelp">如需更換，請先取消已選的愛心。</p>
+ <form method="dialog"><button autofocus>我知道了</button></form>
+</dialog>
+<dialog class="notice" id="signingOut" aria-label="登出中"><strong role="status">登出中，請稍候…</strong></dialog>
 <script>
 const styles = '1-A 1-B 1-C 1-D 1-E 1-F 2-A 2-B 2-C 2-D 3-A 4-A 5-A 5-B 6-A'.split(' ')
 const panel=document.querySelector('#scores')
@@ -163,7 +184,7 @@ document.querySelector('#prev').onclick = () => step(-1)
 document.querySelector('#next').onclick = () => step(1)
 picker.onchange = () => show(picker.selectedIndex)
 document.addEventListener('keydown', e => {
-  if(panel.open || e.target === picker || e.altKey || e.ctrlKey || e.metaKey) return
+  if(document.querySelector('dialog[open]') || e.target === picker || e.altKey || e.ctrlKey || e.metaKey) return
   if(e.key === 'ArrowLeft') step(-1)
   if(e.key === 'ArrowRight') step(1)
 })
