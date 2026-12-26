@@ -12,6 +12,7 @@ const bar=document.createElement('aside')
 bar.id='voting'
 bar.innerHTML='<small>每個 Google 帳號最多選 3 ~ 5 款，僅可取消自己的讚</small><output aria-live="polite"></output><button type="button" hidden></button>'
 const header=document.querySelector('header')
+if(header.dataset.voteHint)bar.querySelector('small').textContent=header.dataset.voteHint
 const carousel=document.querySelector('#prev')
 const confirmLogout=document.querySelector('#confirmLogout')
 const voteLimit=document.querySelector('#voteLimit')
@@ -41,6 +42,23 @@ for(const choice of document.querySelectorAll('.variant [data-letter]')){
  add(frame,choice.querySelector('img'))
 }
 const favorites=document.querySelector('#favorites')
+const tabSession=document.currentScript?.hasAttribute('data-tab-session')
+const toast=document.querySelector('#voteToast')
+let toastTimer
+function notifyVote(message,duration=1800){
+ if(!toast)return
+ clearTimeout(toastTimer)
+ toast.textContent=message
+ toastTimer=setTimeout(()=>{toast.textContent=''},duration)
+}
+if(toast&&matchMedia('(max-width: 700px), (pointer: coarse)').matches){
+ try{
+  if(!localStorage.getItem('mandarinSwipeShown')){
+   notifyVote('← 左右滑動切換款式 →',3000)
+   localStorage.setItem('mandarinSwipeShown','1')
+  }
+ }catch{notifyVote('← 左右滑動切換款式 →',3000)}
+}
 const account=document.createElement('section'),avatar=document.createElement(favorites?'button':'section')
 if(favorites){
  avatar.type='button'
@@ -49,6 +67,14 @@ if(favorites){
 }
 account.className='account';avatar.className='avatar'
 login.before(account);account.append(avatar,login)
+if(favorites){
+ const arrow=document.createElement('button')
+ arrow.type='button'
+ arrow.className='favoritesArrow'
+ arrow.setAttribute('popovertarget','favorites')
+ arrow.setAttribute('aria-label','展開或收起我的愛心')
+ avatar.after(arrow)
+}
 function profile(u){
  account.classList.toggle('online',!!u)
  if(favorites){
@@ -93,7 +119,8 @@ try{
  const [app,a,f]=await Promise.all(['app','auth','firestore'].map(x=>import(base+x+'.js')))
  A=a; F=f
  const project=app.initializeApp(config,"mandarin-page")
- auth=A.initializeAuth(project,{persistence:A.inMemoryPersistence,popupRedirectResolver:A.browserPopupRedirectResolver})
+ const persistence=tabSession?A.browserSessionPersistence:A.inMemoryPersistence
+ auth=A.initializeAuth(project,{persistence,popupRedirectResolver:A.browserPopupRedirectResolver})
  db=F.getFirestore(project)
 }catch(e){error='投票服務無法載入';render();return}
 const ballot=uid=>F.doc(db,'mandarinVotes',uid)
@@ -136,12 +163,25 @@ for(const event of ['pointerdown','keydown','wheel','touchmove','pointermove'])
  window.addEventListener(event,activity,{passive:true,capture:true})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)expire()})
 window.addEventListener('focus',expire)
-window.addEventListener('pagehide',()=>{leaving=true;if(user)logout().catch(()=>{})})
+window.addEventListener('pagehide',()=>{
+ leaving=true
+ if(tabSession){
+  try{sessionStorage.setItem('mandarinExpiry',String(deadline))}catch{}
+ }else if(user)logout().catch(()=>{})
+})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 A.onAuthStateChanged(auth,u=>{
  if(!u){confirmLogout?.close();voteLimit?.close()}
  stop?.();ballotError=''
- user=u;profile(u);if(u)activity();picks={};known=!u;login.hidden=false;update()
+ user=u
+ if(tabSession){
+  try{
+   deadline=u?Number(sessionStorage.getItem('mandarinExpiry'))||0:0
+   sessionStorage.removeItem('mandarinExpiry')
+  }catch{}
+  if(expire())return
+ }
+ profile(u);if(u)activity();picks={};known=!u;login.hidden=false;update()
  if(u)stop=F.onSnapshot(ballot(u.uid),snap=>{
   if(user?.uid!==u.uid || auth.currentUser?.uid!==u.uid)return
   picks=snap.data()?.picks||{};known=true;update()
@@ -205,7 +245,7 @@ function vote(key){
   for(let attempt=0;attempt<3;attempt++){
    if(leaving||auth.currentUser?.uid!==u.uid||expire())return
    try{
-    await F.runTransaction(db,async tx=>{
+    const saved=await F.runTransaction(db,async tx=>{
    const next={...(await tx.get(ref)).data()?.picks}
    if(auth.currentUser?.uid!==u.uid || (next[key]===true)!==removing)return
    if(removing)delete next[key]
@@ -215,7 +255,9 @@ function vote(key){
    if(auth.currentUser?.uid!==u.uid || leaving || (removing && count<1))return
    tx.set(ref,{picks:next,last:key})
    tx.set(total,{count:count+(removing?-1:1)})
+   return true
     },{maxAttempts:5})
+    if(saved&&auth.currentUser?.uid===u.uid)notifyVote(removing?'已取消愛心':'已加入我的愛心')
     return
    }catch(e){
     if(attempt===2)throw e

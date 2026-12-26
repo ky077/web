@@ -27,7 +27,7 @@ select,a{padding:0 8px;font-size:13px}
 nav{padding:9px 0}main{padding-top:8px}
 }
 </style>
-<link rel="stylesheet" href="votes.css?v=3"><script defer src="votes.js?v=10"></script><style>
+<link rel="stylesheet" href="votes.css?v=3"><script defer src="votes.js?v=12" data-tab-session></script><style>
 header:has(#voting){
  display:grid;grid-template-columns:auto auto 1fr auto;align-items:baseline;
  gap:0 12px;padding:3vh max(2.5%, (100% - 1440px)/2) 2vh
@@ -101,9 +101,16 @@ body:has(dialog[open]){overflow:hidden}
  #favorites li button{grid-template-columns:22vw 3ch 1fr auto;gap:7px;font-size:14px}
  #voting button.avatar{width:32px;height:32px}
 }
+#voteToast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;background:#153c39;color:white;border-radius:24px;padding:12px 20px;font-size:15px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 16px #153c3933}
+#voteToast:empty{display:none}
+#voting .account button.favoritesArrow{display:none;width:20px;height:34px;padding:0;margin-inline:-6px -2px;background:transparent;color:#17695e;border:0}
+#voting .avatar:enabled + button.favoritesArrow{display:grid;place-items:center}
+.favoritesArrow::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+body:has(#favorites:popover-open) .favoritesArrow::after{transform:translateY(2px) rotate(225deg)}
 </style></head>
 <body>
-<header>
+<section id="voteToast" role="status" aria-live="polite"></section>
+<header data-vote-hint="每個 Google 帳號建議選擇 3～5 款，最多 5 款，可隨時更換。投票結果即時儲存，無須另外送出。">
 <button id="scoresOpen" type="button" aria-label="查看各款按讚數" aria-haspopup="dialog" aria-controls="scores" title="查看各款按讚數"></button>
 <section class="brand"><small>MANDARIN ／ 華語好學網</small></section><h1>首頁風格提案</h1>
 </header>
