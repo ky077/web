@@ -45,9 +45,10 @@ const favorites=document.querySelector('#favorites')
 const tabSession=document.currentScript?.hasAttribute('data-tab-session')
 const toast=document.querySelector('#voteToast')
 let toastTimer
-function notifyVote(message,duration=1800){
+function notifyVote(message,duration=1800,result=false){
  if(!toast)return
  clearTimeout(toastTimer)
+ toast.classList.toggle('voteResult',result)
  toast.textContent=message
  toastTimer=setTimeout(()=>{toast.textContent=''},duration)
 }
@@ -92,17 +93,26 @@ function profile(u){
  }
 }
 let countsError='', ballotError='',known=false
+let pendingVote=null
+function displayedPicks(){
+ if(!pendingVote||pendingVote.uid!==user?.uid)return picks
+ const next={...picks}
+ if(pendingVote.removing)delete next[pendingVote.key]
+ else next[pendingVote.key]=true
+ return next
+}
 function render(){
+ const displayed=displayedPicks()
  if(favorites){
   avatar.disabled=!user||!known||!!ballotError
-  favorites.dispatchEvent(new CustomEvent('pickschange',{detail:avatar.disabled?{}:picks}))
+  favorites.dispatchEvent(new CustomEvent('pickschange',{detail:avatar.disabled?{}:displayed}))
  }
- const n=Object.keys(picks).length
+ const n=Object.keys(displayed).length
  status.textContent=countsError||ballotError||error||(!config?'投票尚未開放':busy?'處理中…':!ready?'載入中…':user?'已選 '+n+' / 5':'登入後可按讚')
  login.textContent=user?'登出':'Google 登入'
  login.disabled=busy||!!(confirmLogout&&user&&!known&&!ballotError)
  for(const {btn,id} of controls){
-  const key=id(), active=!!user && picks[key]===true
+  const key=id(), active=!!user && displayed[key]===true
   const count=counts[key]??'—'
   btn.firstChild.textContent=count
   btn.title=active?'取消我自己的讚':'按讚'
@@ -231,15 +241,23 @@ async function perform(fn){
   'offline':'目前離線，請連線後再投票'
  }
  error=e.message==='limit'?'最多選五款，請先取消一款':messages[e.code]||('操作未完成（'+(e.code||e.name)+'）')
- }finally{busy=false;render()}
+ }finally{pendingVote=null;busy=false;render()}
 }
 function vote(key){
  if(!ready||busy||leaving||expire())return
  const removing=!!user && picks[key]===true
  if(voteLimit&&!removing&&Object.keys(picks).length>=5)return voteLimit.showModal()
+ if(toast){
+  toast.textContent=''
+  if(user)pendingVote={uid:user.uid,key,removing}
+ }
  perform(async()=>{
   if(!navigator.onLine)throw {code:'offline'}
   const u=user||await signin()
+  if(toast&&!pendingVote){
+   pendingVote={uid:u.uid,key,removing}
+   render()
+  }
   const ref=ballot(u.uid),total=F.doc(db,'mandarinCounts',key)
   // Keep the original intent on retry, even if the first commit succeeded.
   for(let attempt=0;attempt<3;attempt++){
@@ -257,7 +275,10 @@ function vote(key){
    tx.set(total,{count:count+(removing?-1:1)})
    return true
     },{maxAttempts:5})
-    if(saved&&auth.currentUser?.uid===u.uid)notifyVote(removing?'已取消愛心':'已加入我的愛心')
+    if(saved&&auth.currentUser?.uid===u.uid){
+     picks=displayedPicks()
+     notifyVote(removing?'已取消愛心':'已加入我的愛心',1800,true)
+    }
     return
    }catch(e){
     if(attempt===2)throw e
