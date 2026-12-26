@@ -27,7 +27,7 @@ select,a{padding:0 8px;font-size:13px}
 nav{padding:9px 0}main{padding-top:8px}
 }
 </style>
-<link rel="stylesheet" href="votes.css?v=3"><script defer src="votes.js?v=9"></script><style>
+<link rel="stylesheet" href="votes.css?v=3"><script defer src="votes.js?v=10"></script><style>
 header:has(#voting){
  display:grid;grid-template-columns:auto auto 1fr auto;align-items:baseline;
  gap:0 12px;padding:3vh max(2.5%, (100% - 1440px)/2) 2vh
@@ -79,12 +79,38 @@ body:has(dialog[open]){overflow:hidden}
 #signingOut::before{content:"";display:block;margin:0 auto 14px;width:32px;height:32px;border:4px solid #dcece7;border-top-color:#17695e;border-radius:50%;animation:spin .65s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#signingOut::before{animation:none}}
+#voting button.avatar{width:36px;height:36px;padding:0;border:0;color:inherit;cursor:default}
+#voting button.avatar:enabled{cursor:pointer}
+#voting button.avatar:enabled:is(:hover,:focus-visible),body:has(#favorites:popover-open) #voting .avatar{outline:2px solid #17695e;outline-offset:2px}
+#favorites{position:fixed;inset:auto;margin:0;padding:0 16px 8px;overflow:visible;border:0;border-radius:16px;background:white;color:inherit;box-shadow:0 9px 32px #153c3938}
+#favorites::before{content:"";position:absolute;left:var(--tip);top:-7px;width:15px;height:15px;background:white;transform:translateX(-50%) rotate(45deg)}
+#favorites h2{display:flex;align-items:center;gap:12px;font-size:18px;height:56px;margin:0}
+#favorites small{background:#e5f2eb;border-radius:20px;padding:4px 10px;letter-spacing:0;margin:0;font-size:13px}
+#favorites button{border:0;border-radius:8px}
+#favorites button:hover,#favorites button:focus-visible{background:#edf6f1;color:#17695e}
+#favorites h2 button{margin-left:auto;margin-right:-8px}
+#favorites ol{list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;max-height:calc(100dvh - var(--top) - 78px)}
+#favorites li{border-top:1px solid #deebe6}
+#favorites li button{display:grid;grid-template-columns:96px 3ch 1fr auto;align-items:center;gap:14px;width:100%;height:auto;padding:12px 0;text-align:left;font-size:16px}
+#favorites li button::after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid #61847d;border-width:2px 2px 0 0;margin-right:6px}
+#favorites img{aspect-ratio:16/9;object-fit:cover;object-position:center 8%;border-radius:5px;box-shadow:none}
+#favorites b{color:#287469}
+#favorites ol:empty::before{content:"您尚未挑選喜歡的款式";display:block;text-align:center;padding:22px 0;border-top:1px solid #deebe6;color:#52736b}
+@media(max-width:420px){
+ #favorites{padding-inline:12px}
+ #favorites li button{grid-template-columns:22vw 3ch 1fr auto;gap:7px;font-size:14px}
+ #voting button.avatar{width:32px;height:32px}
+}
 </style></head>
 <body>
 <header>
 <button id="scoresOpen" type="button" aria-label="查看各款按讚數" aria-haspopup="dialog" aria-controls="scores" title="查看各款按讚數"></button>
 <section class="brand"><small>MANDARIN ／ 華語好學網</small></section><h1>首頁風格提案</h1>
 </header>
+<section id="favorites" popover="auto" aria-labelledby="favoritesTitle">
+ <h2><span id="favoritesTitle">我的愛心</span><small>0 / 5</small><button type="button" popovertarget="favorites" popovertargetaction="hide" aria-label="關閉我的愛心">×</button></h2>
+ <ol></ol>
+</section>
 <main>
 <nav aria-label="預覽圖輪播">
 <strong id="currentStyle" aria-live="polite"></strong>
@@ -124,6 +150,49 @@ const names='語言地球 世界對話 文字漫遊 世界臺灣 遇見臺灣 �
 const prefixes={'1':'極簡','2':'插畫','3':'時尚','4':'自然','5':'水彩','6':'攝影'}
 const styleNames=styles.map((id,i)=>prefixes[id.split('-')[0]]+'・'+names[i])
 const currentStyle=document.querySelector('#currentStyle')
+const favoritesPanel=document.querySelector('#favorites')
+const favoritesList=favoritesPanel.querySelector('ol')
+function positionFavorites(){
+ const avatar=document.querySelector('#voting .avatar').getBoundingClientRect()
+ const account=document.querySelector('#voting .account').getBoundingClientRect()
+ const viewport=document.documentElement.clientWidth
+ const width=Math.min(378,viewport-24)
+ const left=Math.max(12,Math.min(account.right-width,viewport-width-12))
+ const top=avatar.bottom+14
+ Object.assign(favoritesPanel.style,{left:left+'px',top:top+'px',width:width+'px'})
+ favoritesPanel.style.setProperty('--tip',avatar.left+avatar.width/2-left+'px')
+ favoritesPanel.style.setProperty('--top',top+'px')
+}
+favoritesPanel.addEventListener('beforetoggle',e=>{
+ if(e.newState==='open')positionFavorites()
+ else favoritesList.scrollTop=0
+})
+function repositionFavorites(){
+ if(favoritesPanel.matches(':popover-open'))positionFavorites()
+}
+window.addEventListener('resize',repositionFavorites)
+new ResizeObserver(repositionFavorites).observe(document.querySelector('header'))
+favoritesPanel.addEventListener('pickschange',({detail:picks})=>{
+ const ids=styles.filter(id=>picks[id]===true)
+ if(favoritesList.dataset.ids===ids.join(','))return
+ favoritesList.dataset.ids=ids.join(',')
+ favoritesPanel.querySelector('small').textContent=ids.length+' / 5'
+ favoritesList.replaceChildren(...ids.map(id=>{
+  const index=styles.indexOf(id)
+  const row=document.createElement('li')
+  const button=document.createElement('button')
+  const thumb=document.createElement('img')
+  thumb.alt=''
+  thumb.loading='lazy'
+  thumb.src='previews2/style'+id+'-home.png'
+  const code=document.createElement('b')
+  code.textContent=id
+  button.append(thumb,code,styleNames[index])
+  button.onclick=()=>{favoritesPanel.hidePopover();show(index)}
+  row.append(button)
+  return row
+ }))
+})
 const order=panel.querySelector('select')
 const total=panel.querySelector('#voteTotal')
 const observer=new MutationObserver(updateScores)
@@ -184,7 +253,7 @@ document.querySelector('#prev').onclick = () => step(-1)
 document.querySelector('#next').onclick = () => step(1)
 picker.onchange = () => show(picker.selectedIndex)
 document.addEventListener('keydown', e => {
-  if(document.querySelector('dialog[open]') || e.target === picker || e.altKey || e.ctrlKey || e.metaKey) return
+  if(document.querySelector('dialog[open]') || favoritesPanel.matches(':popover-open') || e.target === picker || e.altKey || e.ctrlKey || e.metaKey) return
   if(e.key === 'ArrowLeft') step(-1)
   if(e.key === 'ArrowRight') step(1)
 })

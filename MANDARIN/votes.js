@@ -40,11 +40,21 @@ for(const choice of document.querySelectorAll('.variant [data-letter]')){
  frame.append(choice)
  add(frame,choice.querySelector('img'))
 }
-const account=document.createElement('section'),avatar=document.createElement('section')
+const favorites=document.querySelector('#favorites')
+const account=document.createElement('section'),avatar=document.createElement(favorites?'button':'section')
+if(favorites){
+ avatar.type='button'
+ avatar.setAttribute('popovertarget','favorites')
+ avatar.setAttribute('aria-label','查看我的愛心')
+}
 account.className='account';avatar.className='avatar'
 login.before(account);account.append(avatar,login)
 function profile(u){
  account.classList.toggle('online',!!u)
+ if(favorites){
+  avatar.disabled=!u
+  if(!u)favorites.hidePopover?.()
+ }
  avatar.title=u?.displayName|| (u?'已登入':'未登入')
  const fallback=()=>{avatar.textContent=u?(Array.from(u.displayName||'G')[0]):'G'}
  fallback()
@@ -55,8 +65,12 @@ function profile(u){
   photo.src=u.photoURL;avatar.replaceChildren(photo)
  }
 }
-let countsError='', ballotError=''
+let countsError='', ballotError='',known=false
 function render(){
+ if(favorites){
+  avatar.disabled=!user||!known||!!ballotError
+  favorites.dispatchEvent(new CustomEvent('pickschange',{detail:avatar.disabled?{}:picks}))
+ }
  const n=Object.keys(picks).length
  status.textContent=countsError||ballotError||error||(!config?'投票尚未開放':busy?'處理中…':!ready?'載入中…':user?'已選 '+n+' / 5':'登入後可按讚')
  login.textContent=user?'登出':'Google 登入'
@@ -83,7 +97,7 @@ try{
  db=F.getFirestore(project)
 }catch(e){error='投票服務無法載入';render();return}
 const ballot=uid=>F.doc(db,'mandarinVotes',uid)
-let stop,loaded=false,known=false
+let stop,loaded=false
 function update(){ready=known&&loaded&&!countsError&&!ballotError;render()}
 function failure(e){
  console.warn(e.code)
