@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首頁風格提案前三名 ｜ 華語好學網</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ee;color:#153c39;font:16px Arial,"Microsoft JhengHei",sans-serif}
+header{position:sticky;top:0;background:#f4f4ee;border-bottom:1px solid #153c3926}
+nav,main{width:min(95%,1440px);margin:auto}
+nav,div{display:flex;align-items:center;gap:10px}
+nav{justify-content:space-between;padding:14px 0;flex-wrap:wrap}
+h1{font-size:21px;margin:0}
+small{display:block;font:700 11px Arial;letter-spacing:.18em;color:#287469;margin-bottom:4px}
+button,select,a{border:1px solid #aac1ba;color:inherit;background:transparent;border-radius:24px;font:inherit;padding:0 15px;height:42px;cursor:pointer}
+button{width:42px;padding:0;font-size:22px}
+button:hover,a{background:#17695e;color:white}
+a{display:grid;place-items:center;text-decoration:none;font-size:14px}
+output{font: bold 14px Arial;white-space:nowrap}
+main{padding:16px 0 36px}
+img{display:block;width:100%;height:auto;box-shadow:0 5px 18px #153c391a}
+@media(max-width:680px){
+div{width:100%;justify-content:space-between;gap:4px}
+h1{font-size:17px}small{display:inline;margin-right:10px}
+select,a{padding:0 8px;font-size:13px}
+nav{padding:9px 0}main{padding-top:8px}
+}
+header{padding:14px max(2.5%,calc(50% - 720px));z-index:2}
+h1{font-size:clamp(20px,3vw,38px);margin-top:6px}
+main{padding-top:0}main nav{position:sticky;top:var(--head,0);background:#f4f4ee;width:100%;gap:6px}
+#currentStyle{white-space:nowrap;font-size:clamp(14px,2vw,17px)}
+@media(max-width:350px){button{width:34px}select,a{padding:0 4px}}
+</style></head>
+<body>
+<header>
+<section class="brand"><small>MANDARIN ／ 華語好學網</small></section><h1>首頁風格提案前三名</h1>
+</header>
+<main>
+<nav aria-label="預覽圖輪播">
+<strong id="currentStyle" aria-live="polite"></strong>
+<div>
+<button id="prev" aria-label="上一張">←</button>
+<output aria-live="polite"></output>
+<button id="next" aria-label="下一張">→</button>
+<select aria-label="選擇款式"></select>
+<a target="_blank" rel="noopener">另開網站 ↗</a>
+</div>
+</nav>
+<img alt=""></main>
+<script>
+const styles = ['1-C','1-E','5-A']
+const styleNames = ['極簡・文字漫遊','極簡・遇見臺灣','水彩・山城光影']
+const currentStyle=document.querySelector('#currentStyle')
+const picker = document.querySelector('select')
+const photo = document.querySelector('main img')
+styles.forEach(id => picker.add(new Option('款式 '+id,id)))
+function show(index){
+  const i = (index + styles.length) % styles.length
+  const id = styles[i]
+  picker.selectedIndex = i
+  currentStyle.textContent=styleNames[i]
+  photo.alt = '款式 '+id+' 首頁完整預覽'
+  photo.src = 'previews2/style'+id+'-home.png'
+  document.querySelector('a').href = 'style'+id+'/index.html'
+  document.querySelector('nav output').textContent = String(i+1).padStart(2,'0')+' / '+styles.length
+  window.scrollTo(0,0)
+}
+function step(delta){ show(picker.selectedIndex + delta) }
+document.querySelector('#prev').onclick = () => step(-1)
+document.querySelector('#next').onclick = () => step(1)
+picker.onchange = () => show(picker.selectedIndex)
+document.addEventListener('keydown', e => {
+  if(e.target === picker || e.altKey || e.ctrlKey || e.metaKey) return
+  if(e.key === 'ArrowLeft') step(-1)
+  if(e.key === 'ArrowRight') step(1)
+})
+const preview=document.querySelector('main')
+const zoomed=()=>window.visualViewport?.scale > 1.01
+function syncGesture(){
+  photo.style.touchAction=zoomed() ? 'auto' : 'pan-y pinch-zoom'
+}
+syncGesture()
+window.visualViewport?.addEventListener('resize',syncGesture)
+let start=null
+preview.addEventListener('touchstart',e=>{
+  start=null
+  if(e.touches.length!==1 || zoomed() || e.target.closest('nav'))return
+  const {clientX:x,clientY:y,identifier}=e.touches[0]
+  start={x,y,identifier}
+},{passive:true})
+preview.addEventListener('touchcancel',()=>{start=null})
+preview.addEventListener('touchend',e=>{
+  const origin=start
+  start=null
+  if(!origin || e.touches.length || zoomed())return
+  const end=e.changedTouches[0]
+  if(end.identifier!==origin.identifier)return
+  const dx=end.clientX-origin.x
+  const dy=end.clientY-origin.y
+  const threshold=Math.min(50,Math.max(30,preview.clientWidth*.09))
+  if(Math.abs(dx)>=threshold && Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0 ? 1 : -1)
+},{passive:true})
+new ResizeObserver(([entry])=>document.documentElement.style.setProperty("--head",entry.target.offsetHeight+"px")).observe(document.querySelector("header"))
+show(0)
+</script>
+</body>
+</html>
