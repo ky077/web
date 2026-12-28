@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首頁改版設計須知</title>
+<meta name="claude:search" content="華語學習平台首頁改版給設計師的須知。說明現在的首頁由哪些部分組成、哪些地方可以自由改、哪些規則一定要守、哪些改動要先討論，以及設計稿要交什麼。像一份設計需求說明書。">
+<style>
+:root{--body:"Noto Sans TC",system-ui,sans-serif;--head:"Noto Serif TC",Georgia,serif;--bg:#faf9f6;--card:#fff;--ink:#192c3b;--mute:#526675;--line:#d8e5eb;--pri:#045a75;--pri-s:#eaf3f9;--acc:#10747b;--acc-s:#e8f6f5;--ok:#2e6b4f;--ok-s:#f0f6f3;--warn:#8a5a18;--warn-s:#fff3e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.2}
+h1{font-size:clamp(32px,5vw,46px);font-weight:900}
+h2{font-size:28px;font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin:22px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-inline-start:1.3em}
+li{margin-bottom:6px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--pri-s);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--pri)}
+.hero{background:var(--pri);color:#fff}
+.hero p{color:#d8dfe6;max-width:40em}
+.hero .sum{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hero .sum div{background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;color:#fff;font-size:15px;line-height:1.6}
+.hero .sum b{display:block;font-family:var(--head);font-size:18px;margin-bottom:4px}
+.hero .sum .a b{color:#e8f6f5}
+@media(max-width:700px){.hero .sum{grid-template-columns:minmax(0,1fr)}}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;overflow-x:auto}
+nav a{flex:none;padding:13px 11px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--acc)}
+section+section{padding-top:0}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.files div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.6}
+.files b{display:block}
+@media(max-width:700px){.files{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;gap:8px;margin:10px 0 6px}
+.map div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.65}
+.map b{font-family:var(--head)}
+.map .site{border-style:dashed}
+@media(max-width:560px){.map div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.box{border-radius:10px;padding:18px 18px 8px}
+.box h3{margin-top:0}
+.box ul{font-size:15px;line-height:1.65}
+.free{background:var(--ok-s)}.free h3{color:var(--ok)}
+.must{background:var(--acc-s)}.must h3{color:var(--acc)}
+.ask{background:var(--warn-s)}.ask h3{color:var(--warn)}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px}
+.rule h3{margin:0 0 6px;font-size:18px}
+.rule p:last-child{margin-bottom:0}
+.why{color:var(--mute);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+th{background:#fbfbf9;font-weight:500}
+.scroll{overflow-x:auto}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:44px;margin-bottom:14px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:15px}
+.src{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+  <h1>首頁改版設計須知</h1>
+  <p>本須知供華語好學網首頁改版使用。請先查看目前首頁、色表與用字範例，再依下列規則設計電腦版與手機版。</p>
+  <div class="sum">
+    <div><b>可以自由改</b>版面配置、區塊順序、留白、街景取景、插圖與構圖</div>
+    <div class="a"><b>一定要守</b>依色表選用基礎用途色、品牌色與延伸功能色、對比度 AA、教學字用楷體、四種語言、320px 手機</div>
+    <div><b>改之前先問</b>新顏色或新字型、需要讀資料的新區塊、改到全站共用的頁首頁尾</div>
+  </div>
+</div></header>
+
+<nav aria-label="章節"><div class="wrap" style="padding-inline:max(5vw,16px)">
+  <a href="#files">附檔</a><a href="#now">現在的首頁</a><a href="#diff">與 v2 規劃的差異</a><a href="#scope">改動範圍</a><a href="#rules">規則</a><a href="#deliver">要交什麼</a><a href="#after">交回之後</a>
+</div></nav>
+
+<section class="band" id="files"><div class="wrap">
+  <h2>先看這三份附檔</h2>
+  <p>點選檔名即可查看本機範例。移交時請保留同層的 <code>img</code> 資料夾，讓標誌和街景延伸圖正確載入。</p>
+  <div class="files">
+    <div><b><a href="首頁-線上版.html">首頁-線上版.html</a></b>未登入的首頁原型。調整視窗寬度可查看主視覺取景、按鈕換行和手機選單。</div>
+    <div><b><a href="色表.html">色表.html</a></b>四個基礎用途色、三個品牌色、三個延伸功能色與 23 個用途選色項目。另列色階、級別、入口和課程內容分類。點選色塊可複製色碼。</div>
+    <div><b><a href="用字.html">用字.html</a></b>三種字型、九階基礎字級、行高與 13 組首頁用字。主標題的數值隨視窗寬度更新。</div>
+  </div>
+  <p style="margin-top:12px">本機可展開語言選單、手機選單和常見問題。登入、課程及語言連結會前往 <a href="https://mandarin.rcpet.edu.tw/zh-TW">正式站</a>，需要網路。</p>
+</div></section>
+
+<section class="band" id="now"><div class="wrap">
+  <h2>現在的首頁分五個部分說明</h2>
+  <p>虛線框的兩塊是<strong>全站共用</strong>的，改了會影響每一頁，不只首頁。</p>
+  <div class="map">
+    <div class="site"><b>頁首</b><span>白底搭配華語好學網標誌。導覽含課程資訊、TOCFL 模擬測驗、學習足跡、語言選單與登入按鈕。寬度未滿 768px 時收合為手機選單。</span></div>
+    <div><b>主視覺文案</b><span>第一行「學華語，」，第二行「從〔華語好學網標誌〕開始。」下方並列「開始學習」和「如何學習」兩個按鈕，窄螢幕可換行。</span></div>
+    <div><b>主視覺背景</b><span>街景照片與人物延伸至全寬。左側以暖白漸層襯托標題，右側保留人物。頁首、主標題與頁尾共用 <code>img/logo.svg</code>。</span></div>
+    <div><b>常見問題</b><span>保留五組可展開的問答，預設展開第一題。沿用山巒、花枝與暖色漸層底圖，標題兩側使用草綠色細線。</span></div>
+    <div class="site"><b>頁尾</b><span>白底搭配品牌標誌、教育部與國立臺灣師範大學標誌。保留平台、政策、帳號三組連結、語言選單與無障礙標章預留位置。</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="diff"><div class="wrap">
+  <h2>目前首頁與 v2 規劃的差異</h2>
+  <p>比對 <code>Huayu-v2-home.md</code> 時，請以同資料夾的首頁原型為本次改版依據。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>項目</th><th>v2 規劃</th><th>目前首頁</th></tr></thead>
+    <tbody>
+      <tr><td>大標</td><td>從第一課開始</td><td>學華語，從〔好學網標誌〕開始。</td></tr>
+      <tr><td>次要按鈕</td><td>先體驗一堂課</td><td>如何學習（獨立頁面）</td></tr>
+      <tr><td>頁首導覽</td><td>關於平台、課程資訊、如何學習</td><td>課程資訊、TOCFL 模擬測驗、學習足跡</td></tr>
+      <tr><td>首屏下方</td><td>直接接頁尾</td><td>保留常見問題</td></tr>
+      <tr><td>主視覺右側</td><td>固定示範「學」</td><td>街景與人物，已移除每日一字</td></tr>
+      <tr><td>介面語言</td><td>正體中文、英文</td><td>正體中文、英文、越南文、印尼文</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="scope"><div class="wrap">
+  <h2>哪些可以改，哪些要守</h2>
+  <div class="three">
+    <div class="box free"><h3>可以自由改</h3><ul>
+      <li>版面配置、欄數、區塊順序</li>
+      <li>留白、間距、圓角、陰影</li>
+      <li>街景取景與漸層範圍</li>
+      <li>插圖、裝飾圖形</li>
+      <li>色表裡已有顏色的搭配方式</li>
+      <li>字級表裡已有字級的使用方式</li>
+    </ul></div>
+    <div class="box must"><h3>一定要守</h3><ul>
+      <li>依色表選色，強調色只用於小面積</li>
+      <li>磚紅色用於答錯與刪除提示</li>
+      <li>文字對比度至少 4.5:1</li>
+      <li>教學內容用楷體，最小 20px</li>
+      <li>四種語言都放得下</li>
+      <li>320px 寬的手機正常顯示</li>
+      <li>常見問題保留問答形式</li>
+    </ul></div>
+    <div class="box ask"><h3>改之前先問</h3><ul>
+      <li>新增顏色或字型</li>
+      <li>新增需要讀資料的區塊，例如學習進度、課程數、公告</li>
+      <li>改到頁首或頁尾</li>
+      <li>新增深色模式（目前沒有）</li>
+      <li>加入動畫或影片</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <h2>規則與原因</h2>
+
+  <div class="rule"><h3>顏色從色表挑，要新顏色先提出</h3>
+    <p><strong><a href="色表.html#base">基礎用途色</a></strong>　以暖白色 <code>#FAF9F6</code> 作頁面底色，深藍灰 <code>#192C3B</code> 用於內文與版面結構。主色深海藍 <code>#045A75</code> 用於標題與導覽，強調色深青綠 <code>#10747B</code> 用於主要按鈕及焦點框。頁首、頁尾與問答卡片使用白色表面。</p>
+    <p><strong><a href="色表.html#brand">品牌色</a></strong>　深海藍 <code>#045A75</code>、湖水藍 <code>#28A6BC</code>、草綠色 <code>#73B22C</code>。湖水藍用於標誌中的英文標準字，草綠色用於常見問題標題兩側的細線。</p>
+    <p class="why">請從<a href="色表.html#semantic">「依用途選色」</a>的 23 個項目中選用對應的變數名稱標註元件，避免直接指定色階。級別和課程分類須附文字標籤。新增顏色時請說明用途與對比度，確認後同步更新色表和頁面樣式。</p></div>
+
+  <div class="rule"><h3>按鈕、選單與錯誤提示分色</h3>
+    <p><strong><a href="色表.html#actions">延伸功能色</a></strong>　「開始學習」採深青綠 <code>#10747B</code> 底配白字，「如何學習」採白底深海藍框與文字。</p>
+    <p>頁首、頁尾的一般選單滑入時，文字與底線同為深湖水藍 <code>#087D91</code>。語言選單滑入時用深青綠字，不加底線。鍵盤焦點框用深青綠，答錯與刪除提示用磚紅色 <code>#AA4435</code>。</p></div>
+
+  <div class="rule"><h3>文字對比度至少 4.5:1（WCAG AA）</h3>
+    <p>內文用深藍灰 <code>#192C3B</code>，搭配暖白底 <code>#FAF9F6</code>，對比度為 13.6:1。次要文字用 <code>#526675</code>。照片上的文字要按實際背景檢查對比度。</p>
+    <p class="why">按鈕、輸入框等需要看見的框線也要至少 3:1；只是裝飾用的分隔線不受限。</p></div>
+
+  <div class="rule"><h3>教學內容用楷體，最小 20px</h3>
+    <p>教學字、例句和練習題用全字庫正楷體 TW-Kai，注音、拼音行高 2.4。標題用思源宋體，介面與段落用思源黑體。基礎字級為 12 至 48px 共九階，首頁個別設定見用字表。</p></div>
+
+  <div class="rule"><h3>四種語言都要放得下</h3>
+    <p>首頁有正體中文、英文、越南文、印尼文。同一個按鈕，越南文和印尼文常比中文長兩三倍。請不要把按鈕、標題、導覽設計成固定寬度，並至少用一種外文檢查一次會不會擠爆或斷行難看。</p>
+    <p class="why">文案放入語系檔，保留可翻譯的文字。主標題中的品牌標誌使用 SVG，替代文字為「好學網」。</p></div>
+
+  <div class="rule"><h3>320px 寬的手機正常顯示</h3>
+    <p>最窄要支援 320px（舊款小手機），不能出現左右捲動。也要考慮使用者把瀏覽器字放大到 200% 的情況。</p></div>
+
+  <div class="rule"><h3>主標題與人物在各種寬度都要清楚</h3>
+    <p>主標題字重 900，行高 1.25。未滿 768px 使用 <code>clamp(30px, 9.6vw, 48px)</code>，其餘使用 <code>clamp(40px, 4.35vw, 54px)</code>。寬度達 768px 時，街景維持 cover 比例並右移 12vw，左側用 <code>img/hero-left-extension.png</code> 接景。檢查文字與人物是否重疊，並確認左側沒有空白。</p></div>
+
+  <div class="rule"><h3>公開首頁與登入狀態</h3>
+    <p>本機首頁呈現未登入狀態。登入後的設計稿請另外呈現「繼續學習」和帳號選單。學習進度等個人化內容若要移到公開首頁，請先與工程團隊討論資料來源。</p></div>
+</div></section>
+
+<section class="band" id="deliver"><div class="wrap">
+  <h2>設計稿要交什麼</h2>
+  <ol>
+    <li><strong>電腦版與手機版</strong>：至少 1280px 和 375px 兩種寬度，最好再看一次 320px。</li>
+    <li><strong>兩種登入狀態</strong>：沒登入（開始學習）和已登入（繼續學習、帳號選單）。</li>
+    <li><strong>互動狀態</strong>：按鈕的滑過、按下、鍵盤焦點；一般連結與語言選單的滑入差異、手機選單、常見問題展開與收合。</li>
+    <li><strong>一個外文版本</strong>：越南文或英文的首屏，確認長文字排得下。</li>
+    <li><strong>用了哪些顏色和字</strong>：用色表與字級表上的名稱標註，例如 <code>color-primary</code>、<code>text-3xl</code>。不在表上的請另外列出並說明用途。</li>
+    <li><strong>一段改版說明</strong>：改了什麼、為什麼改。</li>
+  </ol>
+  <p>格式可以是 Figma 或靜態 HTML。交回後我們會放進專案的設計資料夾，命名為：</p>
+  <ul>
+    <li>說明：<code>docs/design/references/Huayu-v3-home.md</code></li>
+    <li>原型：<code>docs/design/prototypes/Huayu-v3-home-public.html</code>（登入後另一份 <code>…-home-member.html</code>）</li>
+  </ul>
+</div></section>
+
+<section class="band" id="after"><div class="wrap">
+  <h2>交回之後</h2>
+  <ol class="steps">
+    <li>工程對照這份須知看一遍，標出跟規則衝突的地方，跟設計師討論。</li>
+    <li>有新顏色或新字型的話，先加進色表與字級表。</li>
+    <li>把原型拆成元件做進網站，文案放進四種語言的語系檔，請譯者補外文。</li>
+    <li>先上測試站給設計師和專案負責人驗收，確認後才上正式站。</li>
+    <li>舊版原型原封不動留著，當作改版紀錄。</li>
+  </ol>
+</div></section>
+
+<footer class="band"><div class="wrap src">
+  <p>依據：<code>packages/design-tokens/src/colors.ts</code>、<code>typography.ts</code>、<code>docs/agents/design.md</code>、<code>docs/design/references/Huayu-v2-home.md</code>，以及同資料夾的首頁、色表與用字範例。</p>
+</div></footer>
+
+</body>
+</html>

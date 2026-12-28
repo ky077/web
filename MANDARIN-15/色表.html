@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華語好學網色表</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f6,#101215);--card:light-dark(#ffffff,#192c3b);--ink:light-dark(#192c3b,#f4f4f0);--mute:light-dark(#526675,#b4b6ba);--line:light-dark(#d8e5eb,#2a2d31);--grid:light-dark(#efede6,#2a2d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+h2{font-size:clamp(24px,3vw,30px);font-weight:700;margin-bottom:6px}
+p{margin:0}
+.lead{color:var(--mute);max-width:40em;margin-top:14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+
+/* hero */
+.hero{background:#045a75;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#d8dfe6}
+.seal{display:inline-grid;place-items:center;width:64px;height:64px;background:#10747b;color:#fff;font:900 30px/1 "Noto Serif TC",serif;border-radius:6px;margin-bottom:22px;transform:rotate(-4deg)}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}#base .big{border:1px solid #ffffff80}#base .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}#base h2{color:white}.swatches span{opacity:1}.swatches button:hover{outline:2px solid currentColor;outline-offset:-5px}
+.big{border:0;border-radius:10px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;text-align:start;font:inherit;cursor:pointer;position:relative;overflow:hidden}
+.big b{font:700 22px/1.2 "Noto Serif TC",serif}
+.big span{font-size:14px;opacity:.85}
+.big code{font-size:15px;margin-top:4px}
+.big.grid::before,.big.grid::after{content:"";position:absolute;background:#efede6}
+.big.grid::before{left:50%;top:0;bottom:0;width:1px}
+.big.grid::after{top:50%;left:0;right:0;height:1px}
+.big>*{position:relative}
+
+/* nav */
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-inline:max(5vw,16px)}
+nav a{flex:none;padding:14px 12px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:#10747b}
+
+/* semantic table */
+.sem{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:22px}
+.chip{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:start;font:inherit;color:inherit;cursor:pointer;min-height:84px}
+.chip i{display:block;width:64px;height:64px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+.chip b{display:block;font-weight:500}
+.chip small{display:block;color:var(--mute);font-size:13px;line-height:1.45}
+
+/* ramps */
+.ramp{margin-top:26px}
+.ramp h3{font-size:17px;margin:0 0 8px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.steps button{border:0;height:96px;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 6px;font-size:13px;text-align:start;line-height:1.3}
+.steps .on{outline:3px solid #10747b;outline-offset:-3px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.steps button{height:72px}}
+
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.note .bad,.note .good{display:inline-block;padding:4px 10px;border-radius:4px;background:#fff;font-size:15px}
+
+button:focus-visible{outline:3px solid #10747b;outline-offset:2px}
+.src{color:var(--mute);font-size:14px}
+.src code{font-size:13px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#192c3b;color:#fff;padding:10px 18px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.big{min-height:120px}}
+@media(max-width:990px){.hero .wrap{grid-template-columns:1fr}}@media(max-width:600px){.swatches{grid-template-columns:1fr}.swatches .big{min-height:100px;padding:14px}}
+@media(max-width:600px){#base .swatches{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <img src="img/logo.svg?v=dc577c8bca" alt="華語好學網" style="display:block;width:185px;max-width:100%;padding:10px 14px;background:white;border-radius:10px;margin-bottom:20px">
+      <h1>華語好學網色表</h1>
+      <p class="lead">深藍灰用於內文，建立清楚的版面層次。暖白色鋪作頁面底色，深海藍是標題與導覽的主色，深青綠則突顯主要按鈕和鍵盤焦點。點選色塊即可複製色碼。</p>
+    </div>
+    <section id="base"><h2>基礎用途色</h2><div class="swatches"><button class="big" data-hex="#045A75" data-t="color-primary" style="background:#045A75;color:white"><b>主色 · 深海藍</b><span>品牌、標題與導覽</span><code>#045A75</code></button>
+<button class="big" data-hex="#10747B" data-t="color-accent" style="background:#10747B;color:white"><b>強調色 · 深青綠</b><span>主要按鈕與焦點框</span><code>#10747B</code></button>
+<button class="big grid" data-hex="#FAF9F6" data-t="color-background" style="background:#FAF9F6;color:#192C3B"><b>頁面底色 · 暖白色</b><span>頁面背景</span><code>#FAF9F6</code></button>
+<button class="big" data-hex="#192C3B" data-t="color-text" style="background:#192C3B;color:white"><b>內文 · 深藍灰</b><span>內文與版面結構</span><code>#192C3B</code></button></div></section>
+  </div>
+</header>
+
+<nav aria-label="章節"><div class="wrap">
+  <a href="#base">基礎用途色</a><a href="#brand">品牌色</a><a href="#actions">延伸功能色</a><a href="#semantic">用途色</a><a href="#ramps">色階</a><a href="#level">級別</a><a href="#portal">入口</a><a href="#topic">課程內容分類</a><a href="#source">出處</a>
+</div></nav>
+
+<section class="band" id="brand"><div class="wrap"><h2>品牌色</h2><p class="lead">湖水藍與草綠色取自品牌標誌。湖水藍用於英文標準字，草綠色點綴常見問題標題兩側的細線。</p><div class="swatches"><button class="big" data-hex="#045A75" data-t="color-primary" style="background:#045A75;color:#fff"><b>深海藍</b><span>主色・標題與導覽</span><code>#045A75</code></button>
+<button class="big" data-hex="#28A6BC" data-t="color-teal" style="background:#28A6BC;color:#031522"><b>湖水藍</b><span>次色・英文標準字</span><code>#28A6BC</code></button>
+<button class="big" data-hex="#73B22C" data-t="color-leaf" style="background:#73B22C;color:#10243a"><b>草綠色</b><span>點綴色・裝飾線</span><code>#73B22C</code></button></div></div></section>
+<section class="band" id="actions" style="padding-top:0"><div class="wrap"><h2>延伸功能色</h2><p class="lead">一般選單滑入時，文字與底線轉為深湖水藍。語言選單滑入時使用深青綠字，不加底線。磚紅色保留給答錯與刪除提示。</p><div class="swatches"><button class="big" data-hex="#087D91" data-t="選單滑入" style="background:#087D91;color:#fff"><b>深湖水藍</b><span>選單滑入時的文字與底線</span><code>#087D91</code></button>
+<button class="big" data-hex="#10747B" data-t="color-accent" style="background:#10747B;color:#fff"><b>深青綠</b><span>主要按鈕與重點文字</span><code>#10747B</code></button>
+<button class="big" data-hex="#AA4435" data-t="color-danger" style="background:#AA4435;color:#fff"><b>磚紅色</b><span>答錯與刪除提示</span><code>#AA4435</code></button></div></div></section>
+<section class="band" id="semantic" style="padding-top:0"><div class="wrap">
+  <h2>依用途選色</h2>
+  <p class="lead">括號內標示目前的配色名稱。磚紅色用於答錯與刪除提示。</p>
+  <div class="sem" id="sem"></div>
+  <div class="note">
+    <span><span class="bad" style="color:#8a8d93">提示文字</span> → <span class="good" style="color:#526675">提示文字</span></span>
+    <p>原型裡的淺灰 <code>#8A8D93</code> 在白底只有 3.3:1，達不到 WCAG AA 的 4.5:1，所以提示文字改用 <code>#526675</code>（6.0:1），淺灰只留給不是文字的地方。</p>
+  </div>
+</div></section>
+
+<section class="band" id="ramps" style="padding-top:0"><div class="wrap">
+  <h2>色階</h2>
+  <p class="lead">50 最淺、950 最深。元件一般不直接指定色階，而是用上面的用途色；外框標出的那一格就是用途色對應的那一階。</p>
+  <div id="rampbox"></div>
+</div></section>
+
+<section class="band" id="level" style="padding-top:0"><div class="wrap">
+  <h2>級別</h2>
+  <p class="lead">A1、A2、B1 標籤。顏色一定要配文字標籤，不能只靠顏色分辨級別。白字放在上面都達 AA。</p>
+  <div class="sem" id="lvl"></div>
+</div></section>
+
+<section class="band" id="portal" style="padding-top:0"><div class="wrap">
+  <h2>入口</h2>
+  <p class="lead">學生、教師、機構三個入口各有主色，搭配一個淺色當導覽列目前所在的項目。學生入口就是預設主色。</p>
+  <div class="sem" id="ptl"></div>
+</div></section>
+
+<section class="band" id="topic" style="padding-top:0"><div class="wrap">
+  <h2>課程內容分類</h2>
+  <p class="lead">影片列裡暖身、對話、生詞、語法、文化、綜合練習並排時用。課程分類須搭配文字標籤。對話與主色共用深海藍，請避免只靠顏色分辨。</p>
+  <div class="sem" id="tpc"></div>
+</div></section>
+
+<footer class="band" id="source" style="padding-top:0"><div class="wrap src">
+  <p>配色依據為 <a href="首頁-線上版.html">華語好學網首頁</a>、<a href="img/logo.svg?v=dc577c8bca">華語好學網標誌</a>。標誌使用深海藍與湖水藍，草綠色用於常見問題標題的裝飾線。對比度依色碼計算，四捨五入至小數一位。</p>
+</div></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+
+const sem=[
+  ["color-primary","#045a75","主色（深海藍）","按鈕、品牌。白字 7.7:1"],
+  ["color-primary-subtle","#eaf3f9","主色淺底","導覽列目前項目。主色字 6.9:1"],
+  ["color-primary-subtle-border","#d8dfe6","主色淺底的田字格線",""],
+  ["color-accent","#10747b","強調色（深青綠）","只用小面積。白字 5.5:1"],
+  ["color-accent-subtle","#e8f6f5","強調色淺底","深青綠字 5.0:1"],
+  ["color-accent-subtle-border","#d8e5eb","強調色淺底的田字格線","未取得的徽章"],
+  ["color-background","#faf9f6","頁面底色（暖白色）",""],
+  ["color-surface","#ffffff","卡片、面板",""],
+  ["color-surface-muted","#fbfbf9","表頭、側欄",""],
+  ["color-surface-sunken","#f1f0ec","凹下的區塊","鎖住的節點、停用欄位"],
+  ["color-text","#192c3b","內文（深藍灰）","頁面上 13.6:1"],
+  ["color-text-muted","#526675","次要文字","說明、提示。6.0:1"],
+  ["color-text-inverse","#ffffff","深色底上的字",""],
+  ["color-border","#d8e5eb","分隔線、田字格外框","純裝飾，不傳達狀態"],
+  ["color-border-strong","#c9ccd1","要看得見的框線","輸入框、次要按鈕"],
+  ["color-grid-line","#efede6","田字格十字線",""],
+  ["color-focus-ring","#10747b","焦點框","3px 深青綠，頁面上 5.2:1"],
+  ["color-success","#2e6b4f","答對、已掌握（竹綠）","白字 6.3:1"],
+  ["color-success-subtle","#f0f6f3","答對的淺底","竹綠字 5.8:1"],
+  ["color-warning","#8a5a18","待補強、期限將至（琥珀）","白字 5.9:1"],
+  ["color-warning-subtle","#fff3e3","警告的淺底","琥珀字 5.4:1"],
+  ["color-danger","#aa4435","答錯、刪除","白字 5.9:1"],
+  ["color-danger-subtle","#faf1f1","錯誤的淺底","磚紅字 5.3:1"],
+];
+const steps=["50","100","200","300","400","500","600","700","800","900","950"];
+const ramps=[
+  {n:"中性（深藍灰）",k:"neutral",v:["#fbfbf9","#f4f4f0","#d8e5eb","#c9ccd1","#b4b6ba","#8a8d93","#526675","#465869","#374b5d","#192c3b","#101215"],on:[6,9]},
+  {n:"主色（深海藍）",k:"primary",v:["#f5f9fc","#eaf3f9","#d8dfe6","#b0becd","#7f94aa","#4e6c89","#045a75","#123b60","#10243a","#0b1a2a","#060f1a"],on:[6]},
+  {n:"強調色（深青綠）",k:"accent",v:["#f6fbf8","#e8f6f5","#d8e5eb","#98d9d6","#63c4c3","#28a6bc","#10747b","#0d6068","#094851","#073640","#05262c"],on:[6]},
+];
+const lvl=[["color-level-a1","#4e7a9c","A1","白字 4.6:1"],["color-level-a2","#3e6a5c","A2","白字 6.1:1"],["color-level-b1","#7a5a8c","B1","白字 5.7:1"]];
+const ptl=[
+  ["color-portal-student","#045a75","學生入口","白字 7.7:1"],["color-portal-student-subtle","#eaf3f9","學生入口淺底",""],
+  ["color-portal-teacher","#3e5e4e","教師入口（深綠）","白字 7.2:1"],["color-portal-teacher-subtle","#ebf0ed","教師入口淺底",""],
+  ["color-portal-org","#4a4458","機構入口（深紫灰）","白字 9.3:1"],["color-portal-org-subtle","#efedf2","機構入口淺底",""],
+];
+const tpc=[
+  ["color-topic-warmup","#7a6224","暖身","白字 5.8:1"],["color-topic-warmup-subtle","#f3efe3","暖身淺底",""],
+  ["color-topic-dialogue","#045a75","對話","白字 7.7:1"],["color-topic-dialogue-subtle","#edf1f5","對話淺底",""],
+  ["color-topic-vocab","#1f6b63","生詞","白字 6.3:1"],["color-topic-vocab-subtle","#eaf1f0","生詞淺底",""],
+  ["color-topic-grammar","#47507a","語法","白字 7.8:1"],["color-topic-grammar-subtle","#eeeff5","語法淺底",""],
+  ["color-topic-culture","#4f6b2e","文化","白字 6.0:1"],["color-topic-culture-subtle","#eef1e6","文化淺底",""],
+  ["color-topic-review","#40556c","綜合練習","白字 7.7:1"],["color-topic-review-subtle","#edf1f5","綜合練習淺底",""],
+];
+
+const $=id=>document.getElementById(id);
+const chip=([t,h,n,u])=>`<button class="chip" data-hex="${h}" data-t="${t}"><i style="background:${h}"></i><span><b>${n}</b><code>${h}</code><small>${t}${u?"<br>"+u:""}</small></span></button>`;
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+
+
+$("sem").innerHTML=sem.map(chip).join("");
+$("lvl").innerHTML=lvl.map(chip).join("");
+$("ptl").innerHTML=ptl.map(chip).join("");
+$("tpc").innerHTML=tpc.map(chip).join("");
+$("rampbox").innerHTML=ramps.map(r=>`<div class="ramp"><h3>${r.n}</h3><div class="steps">${r.v.map((h,i)=>`<button data-hex="${h}" data-t="color-${r.k}-${steps[i]}" class="${r.on.includes(i)?"on":""}" style="background:${h};color:${lum(h)>.179?"#000":"#fff"}"><span>${steps[i]}</span><code>${h}</code></button>`).join("")}</div></div>`).join("");
+
+const toast=$("toast");let tm;
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-hex]");if(!b)return;
+  const h=b.dataset.hex;
+  let msg;
+  try{await navigator.clipboard.writeText(h);msg=`已複製 ${h}（${b.dataset.t}）`}catch(_){msg=`${h}（${b.dataset.t}）`}
+  toast.textContent=msg;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove("show"),1800);
+});
+}
+</script>
+</body>
+</html>
