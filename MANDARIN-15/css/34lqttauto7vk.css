@@ -135,7 +135,8 @@ footer .agency{display:inline-block;vertical-align:middle;margin:.4em 0}
  :is(#hero,main[data-testid="home-page"]>section:first-child):before{background-position:center,min(0px,calc(55vw - 225px)) 40%}
  :is(#hero,main[data-testid="home-page"]>section:first-child) .hero-line img{width:4.15em}
 }
-.hero-line{display:flex;align-items:center;gap:.16em;margin-top:.2em;white-space:nowrap}
+.hero-line .hero-name{color:var(--color-teal)}
+.hero-line{display:flex;align-items:center;gap:0;margin-top:.2em;white-space:nowrap}
 .hero-line img{width:4.6em;height:auto;filter:drop-shadow(0 0 6px #faf9f6)}
 
 
@@ -169,9 +170,10 @@ footer p a[href*="www.ntnu.edu.tw"]:not(.agency):not(:has(img)){width:183.5px;ba
 #main-content>section:first-child:not(#hero) h1{font-size:0;line-height:1.25}
 #main-content>section:first-child:not(#hero) h1:before{display:block;content:"學華語，";font-size:var(--title);color:var(--color-primary)}
 #main-content>section:first-child:not(#hero) h1:after{
- display:block;content:"從 開始。";white-space:pre;font-size:var(--title);color:var(--color-accent);
- letter-spacing:0;word-spacing:calc(var(--mark) + .07em);line-height:max(1.25em, calc(var(--mark)*.31538));margin-top:.2em;
- background:var(--logo) 1.16em center/var(--mark) auto no-repeat
+ display:block;content:"從華語好學網開始。";white-space:pre;font-size:var(--title);color:var(--color-accent);
+ background:linear-gradient(90deg,var(--color-accent) 1em,var(--color-teal) 1em 6em,var(--color-accent) 6em);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 4px #faf9f6);
+ letter-spacing:0;line-height:max(1.25em, calc(var(--mark)*.31538));margin-top:.2em;
+ 
 }
 @media(min-width:768px){#main-content>section:first-child:not(#hero){--title:clamp(40px,4.35vw,54px)}}
 @media(max-width:420px){#main-content>section:first-child:not(#hero){--mark:4.15em}}
