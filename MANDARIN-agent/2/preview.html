@@ -1,35 +1,342 @@
 <!doctype html>
-<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Magent 陪伴角色｜動態預覽</title>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magent 陪伴角色預覽</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#203e39;font:16px system-ui,"Microsoft JhengHei",sans-serif;--bg:transparent}
-main{max-width:1400px;margin:auto;padding:38px 4vw}header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}strong{letter-spacing:3px;color:#a34425;font-size:14px}h1{font-size:clamp(26px,4vw,38px);margin:6px 0}p{margin:4px 0;color:#53655f}nav{margin:24px 0;padding:12px 0;border-block:1px solid #cfd7cf}
-button,a{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:8px 12px;border-radius:10px;text-decoration:none}button:hover,a:hover{background:#e5ebe3}button[aria-pressed=true],a{background:#20564a;color:white}a:hover{background:#327464}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:20px}article,dialog{background:white;padding:16px;border:1px solid #dde2da;border-radius:20px;color:inherit}h2{font-size:18px;margin:0 0 14px}b{display:inline-block;background:#ffebce;color:#843f1f;padding:5px 9px;border-radius:9px;margin-right:10px;font:600 15px monospace}
-.pair{display:flex;gap:10px}.tile{flex:1;min-width:0;padding:0;font-size:14px;line-height:34px}.stage{display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:12px;overflow:hidden;height:clamp(235px,23vw,320px)}img{width:100%;height:100%;object-fit:contain} .tile:hover{background:transparent}.tile:hover .stage{outline:2px solid #38826c}
-dialog{width:min(92vw,680px);margin:auto}dialog::backdrop{background:#102921aa}dialog .stage{height:65vh}footer{margin-top:12px}body[data-mode="頭像"] .全身,body[data-mode="全身"] .頭像{display:none}
-@media(max-width:480px){main{padding:24px 12px}button{padding:8px}article{padding:12px}}
-</style>
-<main><header><div><strong>MAGENT　/　APNG</strong><h1>陪伴角色動態預覽</h1><p>8 種情緒 · 16 張透明動畫 · 每輪 3.6 秒</p></div><p>點選圖片放大，使用 ← → 切換</p></header>
-<nav><div id="modes" aria-label="顯示方式"><button aria-pressed="true">並排</button><button>頭像</button><button>全身</button></div></nav>
-<section><article><h2><b>01</b>正面微笑</h2><div class="pair"><button class="tile 頭像" data-no="01" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_01_正面微笑.png" alt="正面微笑・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="01" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_01_正面微笑.png" alt="正面微笑・全身"></span><span>全身　⤢</span></button></div></article>
-<article><h2><b>02</b>手放心口</h2><div class="pair"><button class="tile 頭像" data-no="02" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_02_手放心口.png" alt="手放心口・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="02" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_02_手放心口.png" alt="手放心口・全身"></span><span>全身　⤢</span></button></div></article>
-<article><h2><b>03</b>伸手示意</h2><div class="pair"><button class="tile 頭像" data-no="03" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_03_伸手示意.png" alt="伸手示意・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="03" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_03_伸手示意.png" alt="伸手示意・全身"></span><span>全身　⤢</span></button></div></article>
-<article><h2><b>04</b>微笑</h2><div class="pair"><button class="tile 頭像" data-no="04" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_04_微笑.png" alt="微笑・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="04" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_04_微笑.png" alt="微笑・全身"></span><span>全身　⤢</span></button></div></article>
-<article><h2><b>05</b>睡著不耐煩</h2><div class="pair"><button class="tile 頭像" data-no="05" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_05_睡著不耐煩.png" alt="睡著不耐煩・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="05" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_05_睡著不耐煩.png" alt="睡著不耐煩・全身"></span><span>全身　⤢</span></button></div></article>
-<article><h2><b>06</b>高興稱讚</h2><div class="pair"><button class="tile 頭像" data-no="06" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_06_高興稱讚.png" alt="高興稱讚・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="06" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_06_高興稱讚.png" alt="高興稱讚・全身"></span><span>全身　⤢</span></button></div></article>
-<article><h2><b>07</b>難過再加油</h2><div class="pair"><button class="tile 頭像" data-no="07" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_07_難過再加油.png" alt="難過再加油・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="07" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_07_難過再加油.png" alt="難過再加油・全身"></span><span>全身　⤢</span></button></div></article>
-<article><h2><b>08</b>抱胸不耐煩</h2><div class="pair"><button class="tile 頭像" data-no="08" data-kind="頭像"><span class="stage"><img loading="lazy" src="頭像_08_抱胸不耐煩.png" alt="抱胸不耐煩・頭像"></span><span>頭像　⤢</span></button><button class="tile 全身" data-no="08" data-kind="全身"><span class="stage"><img loading="lazy" src="全身_08_抱胸不耐煩.png" alt="抱胸不耐煩・全身"></span><span>全身　⤢</span></button></div></article></section></main>
-<dialog aria-labelledby="title"><header><h2 id="title"></h2><button id="close">關閉 ×</button></header><div class="stage"><img id="big" alt=""></div><footer><button id="prev">← 上一張</button><a download>下載 PNG</a><button id="next">下一張 →</button></footer></dialog>
-<script>
-const $=s=>document.querySelector(s),dlg=$('dialog'),tiles=[...document.querySelectorAll('.tile')];let active;
-function group(s,fn){const buttons=[...$(s).querySelectorAll('button')];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(o=>o.setAttribute('aria-pressed',o===b));fn(b.textContent,i)})}
-group('#modes',m=>document.body.dataset.mode=m);
+:root{color-scheme:light;--primary:#20564a;--text:#203e39;--muted:#63736c;--line:#dce4df;--surface:#fff;--bg:#f5f7f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:1440px;margin:auto;padding:32px clamp(16px,4vw,56px) 96px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0}
+p{margin:6px 0 0;color:var(--muted)}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3px}
+[hidden]{display:none!important}
+.controls{position:sticky;top:0;z-index:2;margin:24px 0 22px;padding:12px 0;background:var(--bg)}
+.regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#e7ede9;border-radius:14px;padding:5px}
+.regions button{border:0;border-radius:10px;min-height:46px;background:transparent;font-size:17px;font-weight:650}
+.regions button[aria-pressed=false]:not(:disabled):hover{background:#f4f7f4}
+.regions button[aria-pressed=true]{background:var(--primary);color:#fff}
+.regions button:disabled{color:#89938e;cursor:not-allowed;opacity:.7}
+.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:14px 0 0}
+.filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-label{font-size:14px;font-weight:600;color:var(--muted)}
+.segment{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.segment button{border:0;border-radius:6px;background:transparent;padding:6px 13px;font-size:14px;white-space:nowrap}
+.segment button[aria-pressed=false]:not(:disabled):hover{background:#e7ede9}
+.segment button[aria-pressed=true]{background:var(--primary);color:#fff}
+.summary{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:0 0 12px}
+.summary p{font-size:14px;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.action-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.action-card h3{font-size:16px;line-height:1.4;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 
-function show(t){active=t;const a=t.querySelector('img');$('#big').src=$('a').href=a.src;$('#title').textContent=t.dataset.no+'　'+a.alt;$('#big').alt=a.alt;if(!dlg.open)dlg.showModal()}
-tiles.forEach(t=>t.onclick=()=>show(t));
-function step(d){let v=tiles.filter(t=>t.offsetWidth);show(v[(v.indexOf(active)+d+v.length)%v.length])}
-$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=()=>dlg.close();
-dlg.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
-dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-</script></html>
+.frame-grid{display:grid;grid-template-columns:repeat(var(--frame-columns,2),minmax(0,1fr));gap:8px}
+.tile{min-width:0;border:0;padding:0;background:transparent;border-radius:11px;text-align:center}
+.tile:disabled{cursor:default}
+.stage{height:clamp(245px,27vw,335px);display:flex;align-items:center;justify-content:center;border-radius:10px;background:#f2f5f1;overflow:hidden;position:relative;padding:8px}
+.stage img{display:block;width:100%;height:100%;object-fit:contain}
+.stage img[hidden]{display:none}
+.tile:not(:disabled):hover .stage{box-shadow:inset 0 0 0 2px #32826b}
+.placeholder{font-size:13px;color:var(--muted);text-align:center}
+.placeholder svg{display:block;width:43px;height:43px;margin:0 auto 10px;stroke:#82928a}
+.candidate-info{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.tile-label{display:block;padding:7px 0 1px;font-size:14px;font-weight:600}
+.download-animation{position:fixed;bottom:clamp(12px,3vw,24px);right:clamp(12px,3vw,32px);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--primary);border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-size:16px;font-weight:650;box-shadow:0 4px 14px #203e3926}
+.download-animation:hover{background:#174236;color:#fff}
+#viewer{
+  --arrow-size:clamp(38px,7vw,52px);
+  --arrow-gap:clamp(5px,1.2vw,14px);
+  width:min(calc(100vw - 2 * (var(--arrow-size) + var(--arrow-gap) + 8px)),720px);
+  max-width:none;max-height:92vh;margin:auto;padding:18px;
+  border:1px solid var(--line);border-radius:18px;color:var(--text);background:#fff;
+  overflow:visible
+}
+#viewer::backdrop{background:#102921bb}
+.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dialog-header h2{font-size:18px;margin:0}
+.dialog-header button{border:0;padding:8px 12px;border-radius:8px;background:#e7ede9;font-size:14px}
+.dialog-header button:hover{background:#d5e1d9}
+/* 放大圖片切換：箭頭置於白色卡片外側，垂直置中。 */
+.viewer-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:1;
+  width:var(--arrow-size);height:var(--arrow-size);padding:0;
+  display:grid;place-items:center;border:0;border-radius:50%;
+  background:#fff;color:var(--primary);font-size:clamp(24px,4vw,30px);
+  font-weight:600;line-height:1
+}
+.viewer-arrow:hover{background:#e7ede9;color:var(--primary)}
+.viewer-arrow:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#prev{right:calc(100% + var(--arrow-gap))}
+#next{left:calc(100% + var(--arrow-gap))}
+#viewer .stage{height:min(65vh,620px);margin:12px 0 0}
+@media(max-width:480px){#viewer{padding:12px}.dialog-header h2{font-size:15px}}
+@media(max-width:650px){
+  main{padding-top:22px}.controls{margin:18px 0 16px}.filters{gap:10px}.filter{gap:6px}.segment button{padding:6px 9px}
+  .action-card{padding:12px}.stage{height:clamp(180px,48vw,270px)}
+  .gallery{gap:10px}
+  .gallery[data-frames="both"] .frame-grid{grid-template-columns:1fr}
+}
+@media(max-width:370px){.regions button{font-size:15px}.filter{width:100%}.filters{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Magent 陪伴角色預覽</h1>
+    <p>選擇國家／地區，查看陪伴夥伴的表情。</p>
+  </header>
+
+  <nav class="controls" aria-label="預覽選項">
+    <div class="regions" id="regions" role="group" aria-label="國家與地區">
+      <button type="button" data-value="歐美" aria-pressed="true">歐美</button>
+      <button type="button" data-value="越南" aria-pressed="false" disabled>越南</button>
+      <button type="button" data-value="印尼" aria-pressed="false" disabled>印尼</button>
+      <button type="button" data-value="華人" aria-pressed="false" disabled>華人</button>
+    </div>
+    <div class="filters">
+      <div class="filter">
+        <span class="filter-label">圖檔</span>
+        <div class="segment" id="formats" role="group" aria-label="圖檔類型">
+          <button type="button" data-value="static" aria-pressed="false">靜態</button>
+          <button type="button" data-value="animated" aria-pressed="true">動態</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="summary">
+    <div>
+      <p id="candidate-info" class="candidate-info" hidden></p>
+    </div>
+    <p id="hint">點選圖片放大，使用 ← → 切換。</p>
+  </div>
+  <section id="gallery" class="gallery" aria-label="表情預覽"></section>
+  <noscript><p>請啟用 JavaScript 以切換角色預覽。</p></noscript>
+</main>
+<a class="download-animation" href="表情動畫.zip" download="表情動畫.zip">下載表情動畫.zip</a>
+
+<dialog id="viewer" aria-labelledby="dialog-title">
+  <div class="dialog-header">
+    <h2 id="dialog-title"></h2>
+    <button type="button" id="close">關閉 ×</button>
+  </div>
+  <div class="stage"><img id="big" alt=""></div>
+  <button type="button" id="prev" class="viewer-arrow" aria-label="上一張" title="上一張">←</button>
+  <button type="button" id="next" class="viewer-arrow" aria-label="下一張" title="下一張">→</button>
+</dialog>
+
+<script>
+// 歐美素材直接存放在「歐美」資料夾；動態檔名加上 _動態。
+// 其他地區沿用國家/性別/年齡/頭像_01_正面微笑.png。
+// 成人兼容舊版的「國家/性別/」路徑，不必搬動既有圖檔。
+const countries = {
+  '歐美': ['女性'],
+  '越南': ['女性'],
+  '印尼': ['男性'],
+  '華人': ['男性']
+};
+const actions = [
+  '正面微笑','手放心口','伸手示意','微笑',
+  '睡著不耐煩','高興稱讚','難過再加油','抱胸不耐煩'
+];
+// 預設展示 04～07 四種表情；保留原始檔名和動作編號。
+const defaultActions = actions.slice(3,7);
+const actionLabels = {'睡著不耐煩':'睡著或不耐煩'};
+// 國家、性別、年齡各一名初選角色；文化背景以服飾搭配及造型表現。
+const candidateInfo = {
+  '越南': {'青少年':{'女性':'約 17 歲・越南傳統奧黛（Áo dài）'}},
+  '印尼': {'青少年':{'男性':'約 16 歲・印尼傳統蠟染衫（不戴帽）'}},
+  '華人': {'青少年':{'男性':'約 16 歲・美國第三代華裔角色設定'}}
+};
+// 各地區預設展示指定年齡的四種頭像表情。
+const defaultAge = {'歐美':'幼童','越南':'青少年','印尼':'青少年','華人':'青少年'};
+const regionFormats = {'歐美':'animated','越南':'static','印尼':'static','華人':'static'};
+const state = {country:'歐美',age:'幼童',gender:'女性',format:'animated'};
+function chooseGender(country){ return countries[country][0]; }
+const $ = selector => document.querySelector(selector);
+const gallery = $('#gallery'), viewer = $('#viewer');
+let active = null, opener = null, renderId = 0;
+
+function assetPaths(country,gender,age,frame,no,action,format) {
+  const name=frame+'_'+no+'_'+action+'.png';
+  if(country==='歐美'){
+    const staticPath=[country,name].join('/');
+    const animatedPath=[country,name.replace(/\.png$/,'_動態.png')].join('/');
+    return format==='animated'?[animatedPath,staticPath]:[staticPath];
+  }
+  const directories=format==='animated'?[['動態PNG'],[]]:[[]];
+  const paths=[];
+  // 越南、印尼青少年頭像優先使用新版，原版素材仍保留。
+  if (['越南','印尼'].includes(country) && age==='青少年' && frame==='頭像') {
+    const revisedName=name.replace(/\.png$/,'_新版.png');
+    directories.forEach(dir => paths.push([country,gender,age,...dir,revisedName].join('/')));
+  }
+  // 動態優先；尚無 APNG 時改讀靜態圖。成人同時相容原有資料夾。
+  directories.forEach(dir=>{
+    paths.push([country,gender,age,...dir,name].join('/'));
+    if(age==='成人') paths.push([country,gender,...dir,name].join('/'));
+  });
+  return paths;
+}
+
+function syncButtons(group,value) {
+  group.querySelectorAll('button[data-value]').forEach(button =>
+    button.setAttribute('aria-pressed',String(button.dataset.value===value))
+  );
+}
+
+function createTile(gender,frame,no,action,id) {
+  const tile = document.createElement('button');
+  tile.type='button';
+  tile.className='tile';
+  tile.disabled=true;
+  const label=actionLabels[action]||action;
+  const requestedFormat=state.format;
+  const paths=assetPaths(state.country,gender,state.age,frame,no,action,requestedFormat);
+  let pathIndex=0;
+  let path=paths[pathIndex];
+  tile.setAttribute('aria-label','放大'+label);
+  tile.dataset.src=path;
+  tile.dataset.label=label;
+  tile.dataset.no=no;
+  const stage=document.createElement('span');
+  stage.className='stage';
+  const placeholder=document.createElement('span');
+  placeholder.className='placeholder';
+  placeholder.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="40" height="38" rx="6"/><circle cx="18" cy="16" r="4"/><path d="m7 37 11-11 7 7 7-10 9 14"/></svg><span>載入中…</span>';
+  const title=document.createElement('span');
+  title.className='tile-label';
+  title.hidden=true;
+  const img=document.createElement('img');
+  img.alt='';
+  img.loading='lazy';
+  img.hidden=true;
+  stage.append(placeholder,img);
+  tile.append(stage,title);
+
+  // 不顯示破圖；未加入素材時仍保留對照位置。
+  // 動態與靜態都使用同一套版面與命名。
+  img.addEventListener('load',()=>{
+    if(id!==renderId)return;
+    img.hidden=false;
+    placeholder.hidden=true;
+    tile.disabled=false;
+    // 動態模式缺少 APNG 的素材顯示靜態圖，並標示目前為靜態。
+    const staticFallback=requestedFormat==='animated'&&!path.includes('/動態PNG/')&&!path.endsWith('_動態.png');
+    title.textContent=staticFallback?'（靜態）':'';
+    title.hidden=!staticFallback;
+    tile.dataset.label=label;
+    tile.setAttribute('aria-label','放大'+label+(staticFallback?'（靜態）':''));
+    tile.title=label;
+  },{once:true});
+  img.addEventListener('error',()=>{
+    if(id!==renderId)return;
+    if(pathIndex+1<paths.length){
+      path=paths[++pathIndex];
+      tile.dataset.src=path;
+      img.src=path;
+      return;
+    }
+    img.hidden=true;
+    placeholder.querySelector('span').textContent='待補素材';
+    tile.title=label+'（待補素材）';
+    tile.setAttribute('aria-label',label+'，待補素材');
+  });
+  // 不在載入前隱藏 img，避免 lazy-loading 因 display:none 而不啟動。
+  img.hidden=false;
+  img.style.visibility='hidden';
+  img.addEventListener('load',()=>{img.style.visibility='visible'},{once:true});
+  // 將 placeholder 固定在中央，不影響已載入圖片的尺寸。
+  placeholder.style.position='absolute';
+  img.src=path;
+  tile.addEventListener('click',()=>openTile(tile));
+  return tile;
+}
+
+function render() {
+  const id=++renderId;
+  // 固定展示四種頭像表情。
+  gallery.dataset.frames='head';
+  gallery.style.setProperty('--frame-columns',1);
+  const info=candidateInfo[state.country]?.[state.age]?.[state.gender]||'';
+  $('#candidate-info').textContent=info;
+  $('#candidate-info').hidden=!info;
+  syncButtons($('#regions'),state.country);
+  syncButtons($('#formats'),state.format);
+  const fragment=document.createDocumentFragment();
+  defaultActions.forEach(action=>{
+    const no=String(actions.indexOf(action)+1).padStart(2,'0');
+    const card=document.createElement('article');
+    card.className='action-card';
+    const heading=document.createElement('h3');
+    heading.textContent=actionLabels[action]||action;
+    card.append(heading);
+    const frameGrid=document.createElement('div');
+    frameGrid.className='frame-grid';
+    frameGrid.append(createTile(state.gender,'頭像',no,action,id));
+    card.append(frameGrid);
+    fragment.append(card);
+  });
+  gallery.replaceChildren(fragment);
+}
+
+$('#regions').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-value]');
+  if(!button||button.disabled||button.dataset.value===state.country)return;
+  state.country=button.dataset.value;
+  state.gender=chooseGender(state.country);
+  state.age=defaultAge[state.country];
+  state.format=regionFormats[state.country];
+  render();
+});
+$('#formats').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-value]');
+  if(!button||button.disabled||state.format===button.dataset.value)return;
+  state.format=button.dataset.value;
+  regionFormats[state.country]=state.format;
+  render();
+});
+
+// 圖片放大與目前選取分類中的上一張／下一張。
+function availableTiles(){return [...gallery.querySelectorAll('.tile:not(:disabled)')]}
+function showTile(tile) {
+  if(!tile||tile.disabled)return;
+  active=tile;
+  $('#big').src=tile.dataset.src;
+  $('#big').alt=tile.dataset.label;
+  $('#dialog-title').textContent=tile.dataset.label;
+}
+function openTile(tile){
+  opener=tile;
+  showTile(tile);
+  viewer.showModal();
+  $('#close').focus();
+}
+function step(delta){
+  const tiles=availableTiles();
+  if(!tiles.length)return;
+  const index=tiles.indexOf(active);
+  showTile(tiles[(index+delta+tiles.length)%tiles.length]);
+}
+$('#prev').addEventListener('click',()=>step(-1));
+$('#next').addEventListener('click',()=>step(1));
+$('#close').addEventListener('click',()=>viewer.close());
+viewer.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    step(event.key==='ArrowLeft'?-1:1);
+  }
+});
+viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
+viewer.addEventListener('close',()=>{
+  $('#big').removeAttribute('src');
+  if(opener?.isConnected)opener.focus();
+});
+render();
+</script>
+</body>
+</html>
