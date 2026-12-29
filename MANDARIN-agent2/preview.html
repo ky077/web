@@ -8,7 +8,7 @@
 :root{color-scheme:light;--primary:#20564a;--text:#203e39;--muted:#63736c;--line:#dce4df;--surface:#fff;--bg:#f5f7f4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif}
-main{max-width:1440px;margin:auto;padding:32px clamp(16px,4vw,56px) 48px}
+main{max-width:1440px;margin:auto;padding:32px clamp(16px,4vw,56px) 96px}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0}
 p{margin:6px 0 0;color:var(--muted)}
 button,a{font:inherit;color:inherit}
@@ -18,7 +18,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 .controls{position:sticky;top:0;z-index:2;margin:24px 0 22px;padding:12px 0;background:var(--bg)}
 .regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#e7ede9;border-radius:14px;padding:5px}
 .regions button{border:0;border-radius:10px;min-height:46px;background:transparent;font-size:17px;font-weight:650}
-.regions button:not(:disabled):hover{background:#f4f7f4}
+.regions button[aria-pressed=false]:not(:disabled):hover{background:#f4f7f4}
 .regions button[aria-pressed=true]{background:var(--primary);color:#fff}
 .regions button:disabled{color:#89938e;cursor:not-allowed;opacity:.7}
 .filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:14px 0 0}
@@ -26,7 +26,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 .filter-label{font-size:14px;font-weight:600;color:var(--muted)}
 .segment{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .segment button{border:0;border-radius:6px;background:transparent;padding:6px 13px;font-size:14px;white-space:nowrap}
-.segment button:hover{background:#e7ede9}
+.segment button[aria-pressed=false]:not(:disabled):hover{background:#e7ede9}
 .segment button[aria-pressed=true]{background:var(--primary);color:#fff}
 .summary{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:0 0 12px}
 .summary p{font-size:14px;margin:0}
@@ -45,6 +45,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 .placeholder svg{display:block;width:43px;height:43px;margin:0 auto 10px;stroke:#82928a}
 .candidate-info{margin:3px 0 0;font-size:14px;color:var(--muted)}
 .tile-label{display:block;padding:7px 0 1px;font-size:14px;font-weight:600}
+.download-animation{position:fixed;bottom:clamp(12px,3vw,24px);right:clamp(12px,3vw,32px);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--primary);border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-size:16px;font-weight:650;box-shadow:0 4px 14px #203e3926}
+.download-animation:hover{background:#174236;color:#fff}
 #viewer{
   --arrow-size:clamp(38px,7vw,52px);
   --arrow-gap:clamp(5px,1.2vw,14px);
@@ -115,6 +117,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
   <section id="gallery" class="gallery" aria-label="表情預覽"></section>
   <noscript><p>請啟用 JavaScript 以切換角色預覽。</p></noscript>
 </main>
+<a class="download-animation" href="表情動畫.zip" download="表情動畫.zip">下載表情動畫.zip</a>
 
 <dialog id="viewer" aria-labelledby="dialog-title">
   <div class="dialog-header">
@@ -127,8 +130,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 </dialog>
 
 <script>
-// 素材規則：國家/性別/年齡/頭像_01_正面微笑.png
-// 動態圖檔放在各年齡資料夾中的「動態PNG」，檔名與靜態圖相同。
+// 歐美素材直接存放在「歐美」資料夾；動態檔名加上 _動態。
+// 其他地區沿用國家/性別/年齡/頭像_01_正面微笑.png。
 // 成人兼容舊版的「國家/性別/」路徑，不必搬動既有圖檔。
 const countries = {
   '歐美': ['女性'],
@@ -160,6 +163,11 @@ let active = null, opener = null, renderId = 0;
 
 function assetPaths(country,gender,age,frame,no,action,format) {
   const name=frame+'_'+no+'_'+action+'.png';
+  if(country==='歐美'){
+    const staticPath=[country,name].join('/');
+    const animatedPath=[country,name.replace(/\.png$/,'_動態.png')].join('/');
+    return format==='animated'?[animatedPath,staticPath]:[staticPath];
+  }
   const directories=format==='animated'?[['動態PNG'],[]]:[[]];
   const paths=[];
   // 越南、印尼青少年頭像優先使用新版，原版素材仍保留。
@@ -218,7 +226,7 @@ function createTile(gender,frame,no,action,id) {
     placeholder.hidden=true;
     tile.disabled=false;
     // 動態模式缺少 APNG 的素材顯示靜態圖，並標示目前為靜態。
-    const staticFallback=requestedFormat==='animated'&&!path.includes('/動態PNG/');
+    const staticFallback=requestedFormat==='animated'&&!path.includes('/動態PNG/')&&!path.endsWith('_動態.png');
     title.textContent=staticFallback?'（靜態）':'';
     title.hidden=!staticFallback;
     tile.dataset.label=label;
