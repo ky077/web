@@ -15,15 +15,12 @@ button,a{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3px}
 [hidden]{display:none!important}
-/* 左上角透明按鈕：供展示者開啟成人、全身及完整表情。 */
-#advanced-toggle{position:fixed;top:0;left:0;z-index:3;width:44px;height:44px;border:0;border-radius:8px;padding:0;background:transparent}
-#advanced-toggle:hover{background:rgba(32,86,74,.055)}
-#advanced-toggle:focus-visible{outline:3px solid #327f68;outline-offset:-3px}
 .controls{position:sticky;top:0;z-index:2;margin:24px 0 22px;padding:12px 0;background:var(--bg)}
 .regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#e7ede9;border-radius:14px;padding:5px}
 .regions button{border:0;border-radius:10px;min-height:46px;background:transparent;font-size:17px;font-weight:650}
-.regions button:hover{background:#f4f7f4}
+.regions button:not(:disabled):hover{background:#f4f7f4}
 .regions button[aria-pressed=true]{background:var(--primary);color:#fff}
+.regions button:disabled{color:#89938e;cursor:not-allowed;opacity:.7}
 .filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:14px 0 0}
 .filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .filter-label{font-size:14px;font-weight:600;color:var(--muted)}
@@ -32,7 +29,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 .segment button:hover{background:#e7ede9}
 .segment button[aria-pressed=true]{background:var(--primary);color:#fff}
 .summary{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin:0 0 12px}
-.summary h2{font-size:20px;margin:0}
 .summary p{font-size:14px;margin:0}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .action-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
@@ -49,7 +45,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 .placeholder svg{display:block;width:43px;height:43px;margin:0 auto 10px;stroke:#82928a}
 .candidate-info{margin:3px 0 0;font-size:14px;color:var(--muted)}
 .tile-label{display:block;padding:7px 0 1px;font-size:14px;font-weight:600}
-.tile:not(:disabled) .tile-label::after{content:" ⤢";font-weight:400;color:var(--muted)}
 #viewer{
   --arrow-size:clamp(38px,7vw,52px);
   --arrow-gap:clamp(5px,1.2vw,14px);
@@ -87,7 +82,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 </style>
 </head>
 <body>
-<button type="button" id="advanced-toggle" aria-label="開啟成人、全身與完整表情" aria-expanded="false" aria-controls="age-filter frame-filter gallery" title="開啟成人、全身與完整表情"></button>
 <main>
   <header>
     <h1>Magent 陪伴角色預覽</h1>
@@ -97,26 +91,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
   <nav class="controls" aria-label="預覽選項">
     <div class="regions" id="regions" role="group" aria-label="國家與地區">
       <button type="button" data-value="歐美" aria-pressed="true">歐美</button>
-      <button type="button" data-value="越南" aria-pressed="false">越南</button>
-      <button type="button" data-value="印尼" aria-pressed="false">印尼</button>
-      <button type="button" data-value="華人" aria-pressed="false">華人</button>
+      <button type="button" data-value="越南" aria-pressed="false" disabled>越南</button>
+      <button type="button" data-value="印尼" aria-pressed="false" disabled>印尼</button>
+      <button type="button" data-value="華人" aria-pressed="false" disabled>華人</button>
     </div>
     <div class="filters">
-      <div class="filter" id="age-filter" hidden>
-        <span class="filter-label">年齡</span>
-        <div class="segment" id="ages" role="group" aria-label="年齡">
-          <button type="button" data-value="幼童" aria-pressed="true">幼童</button>
-          <button type="button" data-value="成人" aria-pressed="false">成人</button>
-        </div>
-      </div>
-      <div class="filter" id="frame-filter" hidden>
-        <span class="filter-label">畫面</span>
-        <div class="segment" id="frames" role="group" aria-label="顯示畫面">
-          <button type="button" data-value="both" aria-pressed="false">頭像＋全身</button>
-          <button type="button" data-value="head" aria-pressed="true">頭像</button>
-          <button type="button" data-value="body" aria-pressed="false">全身</button>
-        </div>
-      </div>
       <div class="filter">
         <span class="filter-label">圖檔</span>
         <div class="segment" id="formats" role="group" aria-label="圖檔類型">
@@ -129,12 +108,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 
   <div class="summary">
     <div>
-      <h2 id="current" aria-live="polite"></h2>
       <p id="candidate-info" class="candidate-info" hidden></p>
     </div>
     <p id="hint">點選圖片放大，使用 ← → 切換。</p>
   </div>
-  <section id="gallery" class="gallery" aria-labelledby="current"></section>
+  <section id="gallery" class="gallery" aria-label="表情預覽"></section>
   <noscript><p>請啟用 JavaScript 以切換角色預覽。</p></noscript>
 </main>
 
@@ -165,17 +143,16 @@ const actions = [
 // 預設展示 04～07 四種表情；保留原始檔名和動作編號。
 const defaultActions = actions.slice(3,7);
 const actionLabels = {'睡著不耐煩':'睡著或不耐煩'};
-const frameOptions = {both:['頭像','全身'],head:['頭像'],body:['全身']};
 // 國家、性別、年齡各一名初選角色；文化背景以服飾搭配及造型表現。
 const candidateInfo = {
   '越南': {'青少年':{'女性':'約 17 歲・越南傳統奧黛（Áo dài）'}},
-  '印尼': {'青少年':{'男性':'約 19 歲・印尼蠟染衫與 peci 帽'}},
+  '印尼': {'青少年':{'男性':'約 16 歲・印尼傳統蠟染衫（不戴帽）'}},
   '華人': {'青少年':{'男性':'約 16 歲・美國第三代華裔角色設定'}}
 };
-// 三位新增角色按指定性別展示；歐美保留原有幼童／成人選項。
+// 各地區預設展示指定年齡的四種頭像表情。
 const defaultAge = {'歐美':'幼童','越南':'青少年','印尼':'青少年','華人':'青少年'};
 const regionFormats = {'歐美':'animated','越南':'static','印尼':'static','華人':'static'};
-const state = {country:'歐美',age:'幼童',gender:'女性',frames:'head',format:'animated',advanced:false};
+const state = {country:'歐美',age:'幼童',gender:'女性',format:'animated'};
 function chooseGender(country){ return countries[country][0]; }
 const $ = selector => document.querySelector(selector);
 const gallery = $('#gallery'), viewer = $('#viewer');
@@ -185,6 +162,11 @@ function assetPaths(country,gender,age,frame,no,action,format) {
   const name=frame+'_'+no+'_'+action+'.png';
   const directories=format==='animated'?[['動態PNG'],[]]:[[]];
   const paths=[];
+  // 越南、印尼青少年頭像優先使用新版，原版素材仍保留。
+  if (['越南','印尼'].includes(country) && age==='青少年' && frame==='頭像') {
+    const revisedName=name.replace(/\.png$/,'_新版.png');
+    directories.forEach(dir => paths.push([country,gender,age,...dir,revisedName].join('/')));
+  }
   // 動態優先；尚無 APNG 時改讀靜態圖。成人同時相容原有資料夾。
   directories.forEach(dir=>{
     paths.push([country,gender,age,...dir,name].join('/'));
@@ -204,12 +186,12 @@ function createTile(gender,frame,no,action,id) {
   tile.type='button';
   tile.className='tile';
   tile.disabled=true;
-  const label=[state.country,state.age,gender,actionLabels[action]||action,frame].join('・');
+  const label=actionLabels[action]||action;
   const requestedFormat=state.format;
   const paths=assetPaths(state.country,gender,state.age,frame,no,action,requestedFormat);
   let pathIndex=0;
   let path=paths[pathIndex];
-  tile.setAttribute('aria-label',label);
+  tile.setAttribute('aria-label','放大'+label);
   tile.dataset.src=path;
   tile.dataset.label=label;
   tile.dataset.no=no;
@@ -220,7 +202,7 @@ function createTile(gender,frame,no,action,id) {
   placeholder.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="40" height="38" rx="6"/><circle cx="18" cy="16" r="4"/><path d="m7 37 11-11 7 7 7-10 9 14"/></svg><span>載入中…</span>';
   const title=document.createElement('span');
   title.className='tile-label';
-  title.textContent=frame;
+  title.hidden=true;
   const img=document.createElement('img');
   img.alt='';
   img.loading='lazy';
@@ -237,11 +219,11 @@ function createTile(gender,frame,no,action,id) {
     tile.disabled=false;
     // 動態模式缺少 APNG 的素材顯示靜態圖，並標示目前為靜態。
     const staticFallback=requestedFormat==='animated'&&!path.includes('/動態PNG/');
-    const currentLabel=staticFallback?label+'・靜態':label;
-    title.textContent=staticFallback?frame+'（靜態）':frame;
-    tile.dataset.label=currentLabel;
-    tile.setAttribute('aria-label',currentLabel);
-    tile.title='放大'+currentLabel;
+    title.textContent=staticFallback?'（靜態）':'';
+    title.hidden=!staticFallback;
+    tile.dataset.label=label;
+    tile.setAttribute('aria-label','放大'+label+(staticFallback?'（靜態）':''));
+    tile.title=label;
   },{once:true});
   img.addEventListener('error',()=>{
     if(id!==renderId)return;
@@ -253,7 +235,7 @@ function createTile(gender,frame,no,action,id) {
     }
     img.hidden=true;
     placeholder.querySelector('span').textContent='待補素材';
-    tile.title='尚未加入：'+paths[0];
+    tile.title=label+'（待補素材）';
     tile.setAttribute('aria-label',label+'，待補素材');
   });
   // 不在載入前隱藏 img，避免 lazy-loading 因 display:none 而不啟動。
@@ -269,31 +251,16 @@ function createTile(gender,frame,no,action,id) {
 
 function render() {
   const id=++renderId;
-  // 預設顯示各國四表情頭像；左上角透明按鈕開啟全身等選項。
-  const frameMode=state.advanced&&state.country==='歐美'?state.frames:'head';
-  const frames=frameOptions[frameMode];
-  $('#age-filter').hidden=!state.advanced||state.country!=='歐美';
-  $('#frame-filter').hidden=!state.advanced||state.country!=='歐美';
-  const advancedToggle=$('#advanced-toggle');
-  const advancedLabel=state.country==='歐美'?(state.advanced?'隱藏成人、全身與其他表情':'開啟成人、全身與完整表情'):(state.advanced?'隱藏全身切換選項':'開啟全身切換選項');
-  advancedToggle.hidden=state.country!=='歐美';
-  advancedToggle.setAttribute('aria-expanded',String(state.advanced&&state.country==='歐美'));
-  advancedToggle.setAttribute('aria-label',advancedLabel);
-  advancedToggle.title=advancedLabel;
-  gallery.dataset.frames=frameMode;
-  gallery.style.setProperty('--frame-columns',frames.length);
-  $('#current').textContent=[state.country,state.age,state.gender].join('・');
+  // 固定展示四種頭像表情。
+  gallery.dataset.frames='head';
+  gallery.style.setProperty('--frame-columns',1);
   const info=candidateInfo[state.country]?.[state.age]?.[state.gender]||'';
   $('#candidate-info').textContent=info;
   $('#candidate-info').hidden=!info;
   syncButtons($('#regions'),state.country);
-  syncButtons($('#ages'),state.age);
-  syncButtons($('#frames'),frameMode);
   syncButtons($('#formats'),state.format);
   const fragment=document.createDocumentFragment();
-  // 新增三位角色只展示指定的四種頭像表情；歐美保留原先的完整模式。
-  const visibleActions=state.advanced&&state.country==='歐美'?actions:defaultActions;
-  visibleActions.forEach(action=>{
+  defaultActions.forEach(action=>{
     const no=String(actions.indexOf(action)+1).padStart(2,'0');
     const card=document.createElement('article');
     card.className='action-card';
@@ -302,7 +269,7 @@ function render() {
     card.append(heading);
     const frameGrid=document.createElement('div');
     frameGrid.className='frame-grid';
-    frames.forEach(frame=>frameGrid.append(createTile(state.gender,frame,no,action,id)));
+    frameGrid.append(createTile(state.gender,'頭像',no,action,id));
     card.append(frameGrid);
     fragment.append(card);
   });
@@ -311,34 +278,19 @@ function render() {
 
 $('#regions').addEventListener('click',event=>{
   const button=event.target.closest('button[data-value]');
-  if(!button||button.dataset.value===state.country)return;
+  if(!button||button.disabled||button.dataset.value===state.country)return;
   state.country=button.dataset.value;
   state.gender=chooseGender(state.country);
   state.age=defaultAge[state.country];
   state.format=regionFormats[state.country];
   render();
 });
-// 左上角透明按鈕：再次點擊即回到幼童頭像模式。
-$('#advanced-toggle').addEventListener('click',()=>{
-  state.advanced=!state.advanced;
-  if(!state.advanced){
-    state.age=defaultAge[state.country];
-    state.frames='head';
-  }
+$('#formats').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-value]');
+  if(!button||button.disabled||state.format===button.dataset.value)return;
+  state.format=button.dataset.value;
+  regionFormats[state.country]=state.format;
   render();
-});
-['ages','frames','formats'].forEach(id=>{
-  $('#'+id).addEventListener('click',event=>{
-    if(!state.advanced&&(id==='ages'||id==='frames'))return;
-    if(id==='ages'&&state.country!=='歐美')return;
-    const button=event.target.closest('button[data-value]');
-    if(!button)return;
-    const key={ages:'age',frames:'frames',formats:'format'}[id];
-    if(state[key]===button.dataset.value)return;
-    state[key]=button.dataset.value;
-    if(key==='format') regionFormats[state.country]=state.format;
-    render();
-  });
 });
 
 // 圖片放大與目前選取分類中的上一張／下一張。
