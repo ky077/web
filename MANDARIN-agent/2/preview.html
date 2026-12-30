@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
 .placeholder{font-size:13px;color:var(--muted);text-align:center}
 .placeholder svg{display:block;width:43px;height:43px;margin:0 auto 10px;stroke:#82928a}
 .candidate-info{margin:3px 0 0;font-size:14px;color:var(--muted)}
-.tile-label{display:block;padding:7px 0 1px;font-size:14px;font-weight:600}
+.tile-status{position:absolute;right:8px;bottom:8px;z-index:1;max-width:calc(100% - 16px);padding:4px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--primary);font-size:12px;line-height:1.4}
 .download-animation{position:fixed;bottom:clamp(12px,3vw,24px);right:clamp(12px,3vw,32px);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1px solid var(--primary);border-radius:12px;background:var(--primary);color:#fff;text-decoration:none;font-size:16px;font-weight:650;box-shadow:0 4px 14px #203e3926}
 .download-animation:hover{background:#174236;color:#fff}
 #viewer{
@@ -159,7 +159,7 @@ const state = {country:'歐美',age:'幼童',gender:'女性',format:'static'};
 function chooseGender(country){ return countries[country][0]; }
 const $ = selector => document.querySelector(selector);
 const gallery = $('#gallery'), viewer = $('#viewer');
-let active = null, opener = null, renderId = 0;
+let active = null, opener = null, renderController = null;
 
 function assetPaths(country,gender,age,frame,no,action,format) {
   const name=frame+'_'+no+'_'+action+'.png';
@@ -189,77 +189,141 @@ function syncButtons(group,value) {
   );
 }
 
-function createTile(gender,frame,no,action,id) {
-  const tile = document.createElement('button');
+function isAnimatedPath(path) {
+  return path.includes('/動態PNG/')||path.endsWith('_動態.png');
+}
+
+// 使用 img 載入，兼容本機 file:// 與網站，不依賴 fetch/CORS。
+function loadImage(path,signal) {
+  return new Promise(resolve=>{
+    if(signal.aborted){resolve(null);return;}
+    const img=document.createElement('img');
+    img.alt='';
+    img.loading='eager';
+    let settled=false;
+    const finish=(result,cancel=false)=>{
+      if(settled)return;
+      settled=true;
+      img.onload=img.onerror=null;
+      signal.removeEventListener('abort',abort);
+      if(cancel)img.removeAttribute('src');
+      resolve(result);
+    };
+    const abort=()=>finish(null,true);
+    signal.addEventListener('abort',abort,{once:true});
+    img.onload=()=>finish({img,path});
+    img.onerror=()=>finish(null,true);
+    img.src=path;
+  });
+}
+
+async function loadPaths(paths,signal) {
+  for(const path of paths){
+    if(signal.aborted)return null;
+    const result=await loadImage(path,signal);
+    if(result&&!signal.aborted)return result;
+  }
+  return null;
+}
+
+function createTile(gender,frame,no,action,signal) {
+  const tile=document.createElement('button');
   tile.type='button';
   tile.className='tile';
   tile.disabled=true;
   const label=actionLabels[action]||action;
-  const requestedFormat=state.format;
-  const paths=assetPaths(state.country,gender,state.age,frame,no,action,requestedFormat);
-  let pathIndex=0;
-  let path=paths[pathIndex];
+  const animated=state.format==='animated';
+  const staticPaths=assetPaths(state.country,gender,state.age,frame,no,action,'static');
+  const animatedPaths=animated
+    ?assetPaths(state.country,gender,state.age,frame,no,action,'animated').filter(isAnimatedPath):[];
+  let currentImage=null, animationReady=false, previewPromise=null;
+  let status=animated?'等待載入動畫':'載入中…';
   tile.setAttribute('aria-label','放大'+label);
-  tile.dataset.src=path;
   tile.dataset.label=label;
   tile.dataset.no=no;
+
   const stage=document.createElement('span');
   stage.className='stage';
   const placeholder=document.createElement('span');
   placeholder.className='placeholder';
-  placeholder.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="40" height="38" rx="6"/><circle cx="18" cy="16" r="4"/><path d="m7 37 11-11 7 7 7-10 9 14"/></svg><span>載入中…</span>';
+  placeholder.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="40" height="38" rx="6"/><circle cx="18" cy="16" r="4"/><path d="m7 37 11-11 7 7 7-10 9 14"/></svg><span></span>';
   const title=document.createElement('span');
-  title.className='tile-label';
+  title.className='tile-status';
   title.hidden=true;
-  const img=document.createElement('img');
-  img.alt='';
-  img.loading='lazy';
-  img.hidden=true;
-  stage.append(placeholder,img);
-  tile.append(stage,title);
+  stage.append(placeholder,title);
+  tile.append(stage);
 
-  // 不顯示破圖；未加入素材時仍保留對照位置。
-  // 動態與靜態都使用同一套版面與命名。
-  img.addEventListener('load',()=>{
-    if(id!==renderId)return;
-    img.hidden=false;
+  function setStatus(message) {
+    status=message;
+    placeholder.querySelector('span').textContent=message;
+    title.textContent=message;
+    title.hidden=!currentImage||!message;
+    tile.setAttribute('aria-label',(currentImage?'放大':'')+label+(message?'，'+message:''));
+    tile.title=label+(message?'（'+message+'）':'');
+  }
+
+  function showImage(result) {
+    if(signal.aborted)return;
+    if(currentImage)currentImage.replaceWith(result.img);
+    else stage.prepend(result.img);
+    currentImage=result.img;
     placeholder.hidden=true;
     tile.disabled=false;
-    // 動態模式缺少 APNG 的素材顯示靜態圖，並標示目前為靜態。
-    const staticFallback=requestedFormat==='animated'&&!path.includes('/動態PNG/')&&!path.endsWith('_動態.png');
-    title.textContent=staticFallback?'（靜態）':'';
-    title.hidden=!staticFallback;
-    tile.dataset.label=label;
-    tile.setAttribute('aria-label','放大'+label+(staticFallback?'（靜態）':''));
-    tile.title=label;
-  },{once:true});
-  img.addEventListener('error',()=>{
-    if(id!==renderId)return;
-    if(pathIndex+1<paths.length){
-      path=paths[++pathIndex];
-      tile.dataset.src=path;
-      img.src=path;
-      return;
-    }
-    img.hidden=true;
-    placeholder.querySelector('span').textContent='待補素材';
-    tile.title=label+'（待補素材）';
-    tile.setAttribute('aria-label',label+'，待補素材');
-  });
-  // 不在載入前隱藏 img，避免 lazy-loading 因 display:none 而不啟動。
-  img.hidden=false;
-  img.style.visibility='hidden';
-  img.addEventListener('load',()=>{img.style.visibility='visible'},{once:true});
-  // 將 placeholder 固定在中央，不影響已載入圖片的尺寸。
-  placeholder.style.position='absolute';
-  img.src=path;
+    tile.dataset.src=result.path;
+    setStatus(status);
+    // 已開啟的靜態預覽一併更新成載入完成的動畫。
+    if(viewer.open&&active===tile)showTile(tile);
+  }
+
+  setStatus(status);
   tile.addEventListener('click',()=>openTile(tile));
-  return tile;
+
+  function startPreview() {
+    previewPromise=loadPaths(staticPaths,signal).then(result=>{
+      if(signal.aborted||animationReady)return result;
+      if(result){
+        if(!animated)status='';
+        showImage(result);
+      }else if(!animated){
+        setStatus('待補素材');
+      }
+      return result;
+    });
+    return previewPromise;
+  }
+
+  async function startAnimation() {
+    if(signal.aborted)return;
+    setStatus('動畫載入中…');
+    const result=await loadPaths(animatedPaths,signal);
+    if(signal.aborted)return;
+    if(result){
+      animationReady=true;
+      status='';
+      showImage(result);
+    }else{
+      await previewPromise;
+      if(signal.aborted)return;
+      setStatus(currentImage?'動畫未提供・靜態預覽':'待補素材');
+    }
+  }
+  return {tile,startPreview,startAnimation};
+}
+
+// 四張靜態預覽可先顯示；較大的 APNG 僅逐張開始下載。
+async function loadAnimationsInOrder(tiles,signal) {
+  for(const entry of tiles){
+    if(signal.aborted)return;
+    await entry.startAnimation();
+  }
 }
 
 function render() {
-  const id=++renderId;
-  // 固定展示四種頭像表情。
+  // 切換分類／靜態時停止舊的圖片載入，避免背景佔用頻寬。
+  if(renderController)renderController.abort();
+  renderController=new AbortController();
+  const signal=renderController.signal;
+  const animated=state.format==='animated';
   gallery.dataset.frames='head';
   gallery.style.setProperty('--frame-columns',1);
   const info=candidateInfo[state.country]?.[state.age]?.[state.gender]||'';
@@ -268,6 +332,7 @@ function render() {
   syncButtons($('#regions'),state.country);
   syncButtons($('#formats'),state.format);
   const fragment=document.createDocumentFragment();
+  const tiles=[];
   defaultActions.forEach(action=>{
     const no=String(actions.indexOf(action)+1).padStart(2,'0');
     const card=document.createElement('article');
@@ -277,11 +342,15 @@ function render() {
     card.append(heading);
     const frameGrid=document.createElement('div');
     frameGrid.className='frame-grid';
-    frameGrid.append(createTile(state.gender,'頭像',no,action,id));
+    const entry=createTile(state.gender,'頭像',no,action,signal);
+    tiles.push(entry);
+    frameGrid.append(entry.tile);
     card.append(frameGrid);
     fragment.append(card);
   });
   gallery.replaceChildren(fragment);
+  tiles.forEach(entry=>entry.startPreview());
+  if(animated)void loadAnimationsInOrder(tiles,signal);
 }
 
 $('#regions').addEventListener('click',event=>{
