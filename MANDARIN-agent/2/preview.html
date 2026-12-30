@@ -101,8 +101,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #327f68;outline-offset:3p
       <div class="filter">
         <span class="filter-label">圖檔</span>
         <div class="segment" id="formats" role="group" aria-label="圖檔類型">
-          <button type="button" data-value="static" aria-pressed="false">靜態</button>
-          <button type="button" data-value="animated" aria-pressed="true">動態</button>
+          <button type="button" data-value="static" aria-pressed="true">靜態</button>
+          <button type="button" data-value="animated" aria-pressed="false">動態</button>
         </div>
       </div>
     </div>
@@ -154,8 +154,8 @@ const candidateInfo = {
 };
 // 各地區預設展示指定年齡的四種頭像表情。
 const defaultAge = {'歐美':'幼童','越南':'青少年','印尼':'青少年','華人':'青少年'};
-const regionFormats = {'歐美':'animated','越南':'static','印尼':'static','華人':'static'};
-const state = {country:'歐美',age:'幼童',gender:'女性',format:'animated'};
+const regionFormats = {'歐美':'static','越南':'static','印尼':'static','華人':'static'};
+const state = {country:'歐美',age:'幼童',gender:'女性',format:'static'};
 function chooseGender(country){ return countries[country][0]; }
 const $ = selector => document.querySelector(selector);
 const gallery = $('#gallery'), viewer = $('#viewer');
