@@ -1,0 +1,151 @@
+/* 華文好學網｜首頁水墨風。原有色彩用途、正式站導覽與字型維持不變。 */
+:root {
+  --ink-paper: #faf9f6;
+  --ink-text: #192c3b;
+  --ink-primary: #045a75;
+  --ink-accent: #10747b;
+}
+body { background: var(--ink-paper); }
+header, footer { background: #fff !important; }
+header > nav { min-height: 72px; }
+.ink-brand { display: block; width: clamp(200px, 19vw, 264px); height: auto; max-width: 100%; }
+.footer-logo { margin-bottom: 18px; }
+.footer-logo .ink-brand { width: 264px; }
+#main-content { background: var(--ink-paper); }
+#hero {
+  position: relative; display: block !important; isolation: isolate; overflow: hidden;
+  box-sizing: border-box; width: 100%; max-width: none !important;
+  min-height: 610px; margin: 0; padding: 0 !important;
+  background: #fff !important;
+}
+#hero::before, #hero::after { content: none !important; display: none !important; }
+#hero .ink-scenery {
+  position: absolute; z-index: -1; bottom: 0; right: 0;
+  width: min(68vw, 1100px); aspect-ratio: 1022 / 551; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+}
+#hero .ink-scenery img {
+  position: absolute; right: 0; bottom: 0; width: 163.60%;
+  height: auto; max-width: none; display: block;
+}
+#hero .ink-hero-inner {
+  display: flex; align-items: center; position: relative;
+  width: min(1160px, calc(100% - 64px)); min-height: 610px; margin: 0 auto;
+  padding: 70px 0 100px; box-sizing: border-box;
+}
+#hero .ink-hero-copy { width: min(100%, 680px); min-width: 0; }
+#hero .ink-title {
+  display: flex; flex-direction: column; align-items: flex-start;
+  margin: 0; padding: 0; color: var(--ink-text);
+  font-family: var(--font-heading, 'Noto Serif TC', serif);
+  font-size: clamp(30px, 3.35vw, 48px); font-weight: 900; line-height: 1.4;
+  text-shadow: none; letter-spacing: .035em;
+}
+#hero .ink-title::before, #hero .ink-title::after { content: none !important; }
+.ink-title-intro, .ink-title-outro {
+  display: block; position: relative; z-index: 1;
+}
+.ink-title-outro { margin-top: 3px; }
+#hero .ink-calligraphy {
+  position: relative; display: block; width: min(100%, 650px);
+  aspect-ratio: 1390 / 325; overflow: hidden; margin: 8px 0 2px;
+  mix-blend-mode: multiply;
+}
+#hero .ink-calligraphy img {
+  display: block; position: absolute; width: 120.29%; max-width: none;
+  height: auto; left: -10.43%; top: -20%;
+}
+#hero .ink-description {
+  position: relative; z-index: 1; margin: 22px 0 0;
+  color: var(--ink-text); font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.85;
+}
+#hero .ink-hero-actions {
+  position: relative; z-index: 1; margin-top: 28px; gap: 14px;
+}
+#hero .ink-hero-actions a {
+  height: auto; min-height: 48px; padding: 11px 23px;
+  border: 1px solid var(--ink-accent); border-radius: 6px;
+  text-decoration: none; white-space: normal;
+  overflow-wrap: anywhere; text-align: center;
+  line-height: 1.5;
+}
+#hero .ink-hero-actions a:first-child { background: var(--ink-accent); color: #fff; }
+#hero .ink-hero-actions a:last-child { background: #fff; color: var(--ink-primary); border-color: var(--ink-primary); }
+#hero .ink-hero-actions a:hover { filter: brightness(.96); }
+#hero .ink-hero-actions svg { flex: 0 0 20px; }
+#faq {
+  position: relative; isolation: isolate; box-sizing: border-box; max-width: none !important;
+  width: 100%; margin: 0; padding: 64px 24px 76px !important;
+  background: var(--ink-paper) !important;
+  border-top: 1px solid #d8e5eb;
+}
+#faq::before, #faq::after { content: none !important; display: none !important; }
+#faq > div { max-width: 780px; margin: 0 auto; gap: 10px; }
+#faq-heading {
+  display: flex; justify-content: center; align-items: center; gap: 24px;
+  color: var(--ink-primary); margin: 0 auto 32px; font-weight: 700;
+}
+#faq-heading::before, #faq-heading::after {
+  content: ''; display: block; width: 46px; height: 1px;
+  background: #73b22c; flex: 0 1 46px;
+}
+#faq details {
+  background: #fff; border: 1px solid #d8e5eb; border-radius: 6px;
+  padding: 0 20px; box-shadow: none;
+}
+#faq summary { padding: 18px 0; color: var(--ink-text); line-height: 1.65; font-weight: 500; }
+#faq details[open] { border-color: #9bbec3; }
+#faq details[open] summary { color: var(--ink-primary); }
+#faq details p { color: #526675; padding: 0 0 18px 1px; line-height: 1.85; }
+header a:focus-visible, footer a:focus-visible, summary:focus-visible, #hero a:focus-visible {
+  outline: 2px solid var(--ink-accent); outline-offset: 3px;
+}
+@media (min-width: 768px) and (max-width: 1020px) {
+  header > nav { gap: 16px !important; padding-inline: 20px !important; }
+  header [data-testid="desktop-nav"] { gap: 12px; }
+  header [data-testid="desktop-nav"] ul { gap: 10px; }
+  header .ink-brand { width: min(55vw, 210px); }
+}
+@media (max-width: 767px) {
+  header > nav { min-height: 66px; }
+  #hero { min-height: 0; display: flex !important; flex-direction: column; }
+  #hero .ink-hero-inner {
+    width: 100%; margin: 0; padding: 42px 22px 10px; min-height: 0;
+  }
+  #hero .ink-hero-copy { width: 100%; }
+  #hero .ink-title { font-size: clamp(28px, 8vw, 38px); }
+  #hero .ink-calligraphy { width: 100%; max-width: 450px; margin-top: 5px; }
+  #hero .ink-description { margin-top: 18px; }
+  #hero .ink-description-break { display: none; }
+  #hero .ink-hero-actions { gap: 10px; margin-top: 22px; }
+  #hero .ink-hero-actions a { padding: 10px 16px; font-size: 16px; }
+  #hero .ink-scenery {
+    position: relative; width: 100%; margin-top: 10px; order: 1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
+  }
+  #faq { padding: 42px 18px 48px !important; }
+  #faq-heading { margin-bottom: 24px; gap: 16px; }
+  #faq details { padding: 0 15px; }
+}
+@media (max-width: 360px) {
+  #hero .ink-hero-inner { padding-inline: 16px; }
+  #hero .ink-hero-actions a { padding-inline: 12px; }
+}
+/* 與原首頁樣式的相容覆寫。 */
+#hero > div::before { content: none !important; display: none !important; }
+#hero .ink-hero-actions a { width: auto; box-shadow: none; }
+#hero .ink-title::first-line { color: inherit; }
+main > #faq { max-width: none !important; width: 100%; }
+#faq-heading::before, #faq-heading::after { margin: 0 !important; }
+#faq details[open] summary { background: transparent; }
+#faq summary:hover, #faq summary:focus-visible { background: #e8f6f5; }
+/* 原版的標誌以圖片顯示，曾將連結內第一層 span 隱藏；新版需顯示組合商標。 */
+header nav > a:first-child > .ink-brand { position: static; clip-path: none; }
+header nav > a:first-child { height: auto; }
+#hero { margin-bottom: 0 !important; }
+#faq h2::before, #faq h2::after { margin: 0; }
+#faq details[open] summary { background: transparent; }
+#faq details[open] summary:hover, #faq details[open] summary:focus-visible { background: #e8f6f5; }
