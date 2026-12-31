@@ -431,3 +431,16 @@ header nav > a:first-child { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   #hero .ink-scenery img { transition: none; }
 }
+
+@media (max-width: 767px) {
+#hero {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#hero.dragging { cursor: grabbing; }
+#hero img { -webkit-user-drag: none; pointer-events: none; }
+#hero a { cursor: pointer; }
+#hero.dragging * { cursor: inherit; }
+}

@@ -29,10 +29,32 @@ document.addEventListener('DOMContentLoaded', () => {
     bars.append(button);
     return button;
   });
-  let current = 0, progress;
+  let current = 0, progress, drag;
+  const swipeEnabled = matchMedia('(max-width: 767px)');
+  hero.addEventListener('pointerdown', event => {
+    if (!swipeEnabled.matches) return;
+    if (!event.isPrimary || event.button !== 0 || drag || event.target.closest('a, button')) return;
+    hero.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    hero.classList.add('dragging');
+    syncPlayback();
+  });
+  function endDrag(event) {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    drag = null;
+    hero.classList.remove('dragging');
+    if (swipeEnabled.matches && event.type === 'pointerup' && Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      show((current + (dx < 0 ? 1 : -1) + images.length) % images.length);
+    } else syncPlayback();
+  }
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    hero.addEventListener(event, endDrag);
+  }
   function syncPlayback() {
     if (!progress) return;
-    if (document.hidden || hero.matches(':focus-within') && !bars.matches(':focus-within') ||
+    if (drag || document.hidden || hero.matches(':focus-within') && !bars.matches(':focus-within') ||
         (matchMedia('(hover: hover)').matches && hero.matches(':hover') && !bars.matches(':hover'))) progress.pause();
     else progress.play();
   }
