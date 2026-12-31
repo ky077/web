@@ -339,7 +339,10 @@ header nav > a:first-child { height: auto; }
 #hero .ink-title .ink-english {
   color: #171717;
   font: 400 24px/1.35 Arial, sans-serif;
-  font-size: min(24px, 5.2cqi);
+  font-size: min(24px, 5cqi);
+  white-space: nowrap;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   letter-spacing: normal;
   text-align: center;
   margin-bottom: 10px;
